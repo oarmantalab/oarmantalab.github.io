@@ -52,14 +52,13 @@
   .hero {
     min-height: 100vh;
     display: grid;
-    grid-template-columns: 1fr 420px;
-    gap: 0;
+    grid-template-columns: 1fr;
     padding-top: 58px;
     overflow: hidden;
   }
   .hero-left {
     display: flex; flex-direction: column; justify-content: center;
-    padding: 5rem 4rem 5rem 6rem;
+    padding: 5rem 8rem;
     position: relative;
   }
   .hero-left::before {
@@ -69,20 +68,46 @@
     z-index: 0;
   }
   .hero-left > * { position: relative; z-index: 1; }
+
+  .hero-profile-row {
+    display: flex; align-items: center; gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .profile-img {
+    width: 120px; height: 120px; border-radius: 50%;
+    object-fit: cover; border: 3px solid rgba(255,255,255,0.2);
+    background: var(--teal-light); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 36px; color: var(--teal);
+    overflow: hidden;
+  }
+  .profile-img img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-identity { display: flex; flex-direction: column; gap: 6px; }
   .hero-eyebrow {
     font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--teal-mid); font-weight: 400; margin-bottom: 1.2rem;
+    color: var(--teal-mid); font-weight: 400;
   }
   .hero-name {
-    font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.2rem);
-    color: #ffffff; line-height: 1.1; margin-bottom: 1.4rem;
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
+    color: #ffffff; line-height: 1.1;
   }
   .hero-name em { font-style: italic; color: #a8c5be; }
+  .hero-affil { font-size: 14px; color: #8aaabb; font-weight: 300; }
+  .hero-social-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .hero-social-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px; border-radius: 20px; font-size: 12px;
+    text-decoration: none; color: #cdd8e8; font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06);
+    transition: all 0.2s;
+  }
+  .hero-social-link:hover { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.35); }
+
   .hero-desc {
     font-size: 16px; color: #b8c8d8; line-height: 1.75;
-    max-width: 480px; margin-bottom: 2.5rem; font-weight: 300;
+    max-width: 620px; margin-bottom: 2rem; font-weight: 300;
   }
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.8rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
   .hero-tag {
     font-size: 12px; padding: 5px 12px; border-radius: 20px;
     border: 1px solid rgba(255,255,255,0.15); color: #9ab8c8;
@@ -99,42 +124,6 @@
   .btn-primary:hover { background: var(--teal); }
   .btn-outline { background: transparent; color: #cdd8e8; border: 1px solid rgba(255,255,255,0.25); }
   .btn-outline:hover { background: rgba(255,255,255,0.08); color: #fff; }
-
-  .hero-right {
-    background: var(--bg-card);
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    padding: 4rem 3rem;
-    border-left: 1px solid var(--border);
-    gap: 2rem;
-  }
-  .profile-img {
-    width: 148px; height: 148px; border-radius: 50%;
-    object-fit: cover; border: 4px solid var(--teal-light);
-    background: var(--teal-light);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--serif); font-size: 48px; color: var(--teal);
-    overflow: hidden;
-  }
-  .profile-img img { width: 100%; height: 100%; object-fit: cover; }
-  .profile-info { text-align: center; }
-  .profile-info h3 { font-family: var(--serif); font-size: 22px; color: var(--navy); margin-bottom: 4px; }
-  .profile-info p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
-  .stat-card {
-    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-    padding: 14px 16px; text-align: center;
-  }
-  .stat-card .num { font-family: var(--serif); font-size: 28px; color: var(--navy); line-height: 1; }
-  .stat-card .lbl { font-size: 11px; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 4px; }
-  .social-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .social-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px 14px; border-radius: 6px; font-size: 12px;
-    text-decoration: none; color: var(--text-mid); font-weight: 400;
-    border: 1px solid var(--border); background: var(--bg);
-    transition: all 0.2s; letter-spacing: 0.01em;
-  }
-  .social-link:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
 
   /* ── SECTIONS ── */
   section { padding: 5rem 6rem; }
@@ -308,7 +297,7 @@
     .nav-links { gap: 1rem; }
     .hero { grid-template-columns: 1fr; min-height: auto; }
     .hero-left { padding: 4rem 2rem 3rem; }
-    .hero-right { padding: 2.5rem 2rem; border-left: none; border-top: 1px solid var(--border); }
+    .hero-profile-row { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
     section { padding: 3.5rem 2rem; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     footer { padding: 1.5rem 2rem; }
@@ -333,8 +322,21 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-left">
-    <div class="hero-eyebrow">Ph.D. Candidate · Transportation Engineering</div>
-    <h1 class="hero-name">Omid<br><em>Armantalab</em></h1>
+    <div class="hero-profile-row">
+      <div class="profile-img">
+        <img src="images/profile.jpg" alt="Omid Armantalab" onerror="this.parentElement.innerHTML='OA'">
+      </div>
+      <div class="hero-identity">
+        <div class="hero-eyebrow">Ph.D. Candidate · Transportation Engineering</div>
+        <h1 class="hero-name">Omid Armantalab</h1>
+        <div class="hero-affil">Graduate Research Assistant · University of Nebraska-Lincoln</div>
+        <div class="hero-social-row">
+          <a href="mailto:oarmantalab2@huskers.unl.edu" class="hero-social-link">✉ Email</a>
+          <a href="https://linkedin.com/in/omid-armantalab" target="_blank" class="hero-social-link">in LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" class="hero-social-link">Scholar</a>
+        </div>
+      </div>
+    </div>
     <p class="hero-desc">
       I study how people move — and why. My research combines behavioral modeling,
       machine learning, and spatial analysis to understand mobility, equity, safety,
@@ -348,43 +350,7 @@
       <span class="hero-tag">Traffic Safety</span>
       <span class="hero-tag">Machine Learning</span>
     </div>
-    <div class="hero-cta">
-      <a href="#publications" class="btn btn-primary">View Publications</a>
-      <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" class="btn btn-outline">Google Scholar ↗</a>
-    </div>
-  </div>
 
-  <div class="hero-right">
-    <div class="profile-img">
-      <img src="images/profile.jpg" alt="Omid Armantalab" onerror="this.parentElement.innerHTML='OA'">
-    </div>
-    <div class="profile-info">
-      <h3>Omid Armantalab</h3>
-      <p>Graduate Research Assistant<br>University of Nebraska-Lincoln<br>GPA: 4.0 / 4.0</p>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="num">7</div>
-        <div class="lbl">Published</div>
-      </div>
-      <div class="stat-card">
-        <div class="num">4</div>
-        <div class="lbl">Under Review</div>
-      </div>
-      <div class="stat-card">
-        <div class="num">12</div>
-        <div class="lbl">Conferences</div>
-      </div>
-      <div class="stat-card">
-        <div class="num">10+</div>
-        <div class="lbl">Awards</div>
-      </div>
-    </div>
-    <div class="social-links">
-      <a href="mailto:oarmantalab2@huskers.unl.edu" class="social-link">✉ Email</a>
-      <a href="https://linkedin.com/in/omid-armantalab" target="_blank" class="social-link">in LinkedIn</a>
-      <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" class="social-link">Scholar</a>
-    </div>
   </div>
 </div>
 
