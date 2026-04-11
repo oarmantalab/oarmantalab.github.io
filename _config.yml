@@ -1,0 +1,2 @@
+# Disable Jekyll processing — site is served as static HTML
+plugins: []
