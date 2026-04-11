@@ -58,7 +58,7 @@
   }
   .hero-left {
     display: flex; flex-direction: column; justify-content: center;
-    padding: 5rem 8rem;
+    padding: 5rem 6rem;
     position: relative;
   }
   .hero-left::before {
@@ -70,15 +70,15 @@
   .hero-left > * { position: relative; z-index: 1; }
 
   .hero-profile-row {
-    display: flex; align-items: center; gap: 2rem;
-    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 2.5rem;
+    margin-bottom: 2.5rem;
   }
   .profile-img {
-    width: 120px; height: 120px; border-radius: 50%;
+    width: 160px; height: 160px; border-radius: 50%;
     object-fit: cover; border: 3px solid rgba(255,255,255,0.2);
     background: var(--teal-light); flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--serif); font-size: 36px; color: var(--teal);
+    font-family: var(--serif); font-size: 48px; color: var(--teal);
     overflow: hidden;
   }
   .profile-img img { width: 100%; height: 100%; object-fit: cover; }
@@ -88,12 +88,12 @@
     color: var(--teal-mid); font-weight: 400;
   }
   .hero-name {
-    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
+    font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.8rem);
     color: #ffffff; line-height: 1.1;
   }
   .hero-name em { font-style: italic; color: #a8c5be; }
-  .hero-affil { font-size: 14px; color: #8aaabb; font-weight: 300; }
-  .hero-social-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .hero-affil { font-size: 15px; color: #8aaabb; font-weight: 300; }
+  .hero-social-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
   .hero-social-link {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 5px 12px; border-radius: 20px; font-size: 12px;
@@ -104,12 +104,12 @@
   .hero-social-link:hover { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.35); }
 
   .hero-desc {
-    font-size: 16px; color: #b8c8d8; line-height: 1.75;
-    max-width: 620px; margin-bottom: 2rem; font-weight: 300;
+    font-size: 17px; color: #b8c8d8; line-height: 1.8;
+    max-width: 780px; margin-bottom: 2.2rem; font-weight: 300;
   }
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
   .hero-tag {
-    font-size: 12px; padding: 5px 12px; border-radius: 20px;
+    font-size: 13px; padding: 6px 14px; border-radius: 20px;
     border: 1px solid rgba(255,255,255,0.15); color: #9ab8c8;
     font-weight: 400; letter-spacing: 0.02em;
   }
