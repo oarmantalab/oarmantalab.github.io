@@ -51,63 +51,65 @@
   /* ── HERO ── */
   .hero {
     min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr;
     padding-top: 58px;
     overflow: hidden;
-  }
-  .hero-left {
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 5rem 6rem;
     position: relative;
   }
-  .hero-left::before {
+  .hero::before {
     content: '';
     position: absolute; top: 0; left: 0; right: 0; bottom: 0;
     background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
     z-index: 0;
   }
-  .hero-left > * { position: relative; z-index: 1; }
-
-  .hero-profile-row {
-    display: flex; align-items: center; gap: 2.5rem;
-    margin-bottom: 2.5rem;
+  .hero-left {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 4rem;
+    align-items: center;
+    padding: 6rem 7rem;
+    position: relative; z-index: 1;
+    min-height: calc(100vh - 58px);
+  }
+  .hero-content { display: flex; flex-direction: column; gap: 1.8rem; }
+  .hero-photo-col {
+    display: flex; flex-direction: column; align-items: center; gap: 1.8rem;
   }
   .profile-img {
-    width: 160px; height: 160px; border-radius: 50%;
-    object-fit: cover; border: 3px solid rgba(255,255,255,0.2);
+    width: 240px; height: 240px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.18);
     background: var(--teal-light); flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--serif); font-size: 48px; color: var(--teal);
+    font-family: var(--serif); font-size: 64px; color: var(--teal);
     overflow: hidden;
   }
   .profile-img img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-identity { display: flex; flex-direction: column; gap: 6px; }
+  .hero-card-info { text-align: center; }
+  .hero-card-info h3 { font-family: var(--serif); font-size: 22px; color: #fff; margin-bottom: 4px; }
+  .hero-card-info p { font-size: 13px; color: #8aaabb; line-height: 1.6; }
+  .hero-social-col { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .hero-social-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 8px; font-size: 13px;
+    text-decoration: none; color: #cdd8e8; font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06);
+    transition: all 0.2s;
+  }
+  .hero-social-link:hover { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.3); }
+
   .hero-eyebrow {
     font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
     color: var(--teal-mid); font-weight: 400;
   }
   .hero-name {
-    font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.8rem);
-    color: #ffffff; line-height: 1.1;
+    font-family: var(--serif); font-size: clamp(3rem, 5vw, 5rem);
+    color: #ffffff; line-height: 1.05;
   }
   .hero-name em { font-style: italic; color: #a8c5be; }
-  .hero-affil { font-size: 15px; color: #8aaabb; font-weight: 300; }
-  .hero-social-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .hero-social-link {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 5px 12px; border-radius: 20px; font-size: 12px;
-    text-decoration: none; color: #cdd8e8; font-weight: 400;
-    border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06);
-    transition: all 0.2s;
-  }
-  .hero-social-link:hover { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.35); }
-
+  .hero-affil { font-size: 16px; color: #8aaabb; font-weight: 300; }
   .hero-desc {
-    font-size: 17px; color: #b8c8d8; line-height: 1.8;
-    max-width: 780px; margin-bottom: 2.2rem; font-weight: 300;
+    font-size: 17px; color: #b8c8d8; line-height: 1.8; font-weight: 300;
   }
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .hero-tag {
     font-size: 13px; padding: 6px 14px; border-radius: 20px;
     border: 1px solid rgba(255,255,255,0.15); color: #9ab8c8;
@@ -295,9 +297,9 @@
   @media (max-width: 900px) {
     nav { padding: 0 1.5rem; }
     .nav-links { gap: 1rem; }
-    .hero { grid-template-columns: 1fr; min-height: auto; }
-    .hero-left { padding: 4rem 2rem 3rem; }
-    .hero-profile-row { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+    .hero-left { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 3rem; }
+    .hero-photo-col { order: -1; }
+    .profile-img { width: 140px; height: 140px; }
     section { padding: 3.5rem 2rem; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     footer { padding: 1.5rem 2rem; }
@@ -322,35 +324,38 @@
 <!-- HERO -->
 <div class="hero">
   <div class="hero-left">
-    <div class="hero-profile-row">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Ph.D. Candidate · Transportation Engineering</div>
+      <h1 class="hero-name">Omid<br><em>Armantalab</em></h1>
+      <div class="hero-affil">Graduate Research Assistant · University of Nebraska-Lincoln</div>
+      <p class="hero-desc">
+        I study how people move — and why. My research combines behavioral modeling,
+        machine learning, and spatial analysis to understand mobility, equity, safety,
+        and technology adoption in transportation systems.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Travel Behavior</span>
+        <span class="hero-tag">Human Mobility</span>
+        <span class="hero-tag">Transportation Equity</span>
+        <span class="hero-tag">EV Adoption</span>
+        <span class="hero-tag">Traffic Safety</span>
+        <span class="hero-tag">Machine Learning</span>
+      </div>
+    </div>
+    <div class="hero-photo-col">
       <div class="profile-img">
         <img src="images/profile.jpg" alt="Omid Armantalab" onerror="this.parentElement.innerHTML='OA'">
       </div>
-      <div class="hero-identity">
-        <div class="hero-eyebrow">Ph.D. Candidate · Transportation Engineering</div>
-        <h1 class="hero-name">Omid Armantalab</h1>
-        <div class="hero-affil">Graduate Research Assistant · University of Nebraska-Lincoln</div>
-        <div class="hero-social-row">
-          <a href="mailto:oarmantalab2@huskers.unl.edu" class="hero-social-link">✉ Email</a>
-          <a href="https://linkedin.com/in/omid-armantalab" target="_blank" class="hero-social-link">in LinkedIn</a>
-          <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" class="hero-social-link">Scholar</a>
-        </div>
+      <div class="hero-card-info">
+        <h3>Omid Armantalab</h3>
+        <p>Graduate Research Assistant<br>University of Nebraska-Lincoln</p>
+      </div>
+      <div class="hero-social-col">
+        <a href="mailto:oarmantalab2@huskers.unl.edu" class="hero-social-link">✉ &nbsp;Email</a>
+        <a href="https://www.linkedin.com/in/omid-armantalab" target="_blank" class="hero-social-link">in &nbsp;LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" class="hero-social-link">◎ &nbsp;Google Scholar</a>
       </div>
     </div>
-    <p class="hero-desc">
-      I study how people move — and why. My research combines behavioral modeling,
-      machine learning, and spatial analysis to understand mobility, equity, safety,
-      and technology adoption in transportation systems.
-    </p>
-    <div class="hero-tags">
-      <span class="hero-tag">Travel Behavior</span>
-      <span class="hero-tag">Human Mobility</span>
-      <span class="hero-tag">Transportation Equity</span>
-      <span class="hero-tag">EV Adoption</span>
-      <span class="hero-tag">Traffic Safety</span>
-      <span class="hero-tag">Machine Learning</span>
-    </div>
-
   </div>
 </div>
 
@@ -807,7 +812,7 @@
         <span class="connect-link-icon">📖</span>
         <span>Google Scholar</span>
       </a>
-      <a href="https://linkedin.com/in/omid-armantalab" target="_blank" class="connect-link">
+      <a href="https://www.linkedin.com/in/omid-armantalab" target="_blank" class="connect-link">
         <span class="connect-link-icon">💼</span>
         <span>LinkedIn</span>
       </a>
