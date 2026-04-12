@@ -54,6 +54,7 @@
     padding-top: 58px;
     overflow: hidden;
     position: relative;
+    display: flex; align-items: center;
   }
   .hero::before {
     content: '';
@@ -63,33 +64,32 @@
   }
   .hero-left {
     display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 4rem;
+    grid-template-columns: 1fr 320px;
+    gap: 6rem;
     align-items: center;
-    padding: 6rem 7rem;
+    padding: 5rem 7rem;
     position: relative; z-index: 1;
-    min-height: calc(100vh - 58px);
+    width: 100%;
   }
-  .hero-content { display: flex; flex-direction: column; gap: 1.8rem; }
+  .hero-content { display: flex; flex-direction: column; gap: 1.6rem; }
+
   .hero-photo-col {
-    display: flex; flex-direction: column; align-items: center; gap: 1.8rem;
+    display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
   }
   .profile-img {
-    width: 240px; height: 240px; border-radius: 50%;
+    width: 280px; height: 280px; border-radius: 50%;
     border: 4px solid rgba(255,255,255,0.18);
     background: var(--teal-light); flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--serif); font-size: 64px; color: var(--teal);
+    font-family: var(--serif); font-size: 72px; color: var(--teal);
     overflow: hidden;
   }
   .profile-img img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-card-info { text-align: center; }
-  .hero-card-info h3 { font-family: var(--serif); font-size: 22px; color: #fff; margin-bottom: 4px; }
-  .hero-card-info p { font-size: 13px; color: #8aaabb; line-height: 1.6; }
+
   .hero-social-col { display: flex; flex-direction: column; gap: 8px; width: 100%; }
   .hero-social-link {
     display: flex; align-items: center; gap: 8px;
-    padding: 8px 14px; border-radius: 8px; font-size: 13px;
+    padding: 9px 16px; border-radius: 8px; font-size: 13px;
     text-decoration: none; color: #cdd8e8; font-weight: 400;
     border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06);
     transition: all 0.2s;
@@ -97,23 +97,27 @@
   .hero-social-link:hover { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.3); }
 
   .hero-eyebrow {
-    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--teal-mid); font-weight: 400;
   }
   .hero-name {
-    font-family: var(--serif); font-size: clamp(3rem, 5vw, 5rem);
-    color: #ffffff; line-height: 1.05;
+    font-family: var(--serif); font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+    color: #ffffff; line-height: 1.0;
   }
   .hero-name em { font-style: italic; color: #a8c5be; }
-  .hero-affil { font-size: 16px; color: #8aaabb; font-weight: 300; }
+  .hero-affil { font-size: 15px; color: #7a9db0; font-weight: 300; letter-spacing: 0.01em; }
+  .hero-divider {
+    width: 48px; height: 2px; background: var(--teal-mid); border-radius: 2px;
+  }
   .hero-desc {
-    font-size: 17px; color: #b8c8d8; line-height: 1.8; font-weight: 300;
+    font-size: 17px; color: #b0c4d4; line-height: 1.85; font-weight: 300;
+    max-width: 560px;
   }
   .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .hero-tag {
-    font-size: 13px; padding: 6px 14px; border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.15); color: #9ab8c8;
-    font-weight: 400; letter-spacing: 0.02em;
+    font-size: 12px; padding: 5px 13px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.12); color: #8aafc4;
+    font-weight: 400; letter-spacing: 0.03em;
   }
   .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
@@ -299,7 +303,7 @@
     .nav-links { gap: 1rem; }
     .hero-left { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 3rem; }
     .hero-photo-col { order: -1; }
-    .profile-img { width: 140px; height: 140px; }
+    .profile-img { width: 160px; height: 160px; font-size: 48px; }
     section { padding: 3.5rem 2rem; }
     .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     footer { padding: 1.5rem 2rem; }
@@ -325,9 +329,10 @@
 <div class="hero">
   <div class="hero-left">
     <div class="hero-content">
-      <div class="hero-eyebrow">Ph.D. Candidate · Transportation Engineering</div>
+      <div class="hero-eyebrow">Ph.D. Candidate · Transportation Engineering · UNL</div>
       <h1 class="hero-name">Omid<br><em>Armantalab</em></h1>
-      <div class="hero-affil">Graduate Research Assistant · University of Nebraska-Lincoln</div>
+      <div class="hero-affil">Graduate Research Assistant &nbsp;·&nbsp; University of Nebraska-Lincoln</div>
+      <div class="hero-divider"></div>
       <p class="hero-desc">
         I study how people move — and why. My research combines behavioral modeling,
         machine learning, and spatial analysis to understand mobility, equity, safety,
@@ -345,10 +350,6 @@
     <div class="hero-photo-col">
       <div class="profile-img">
         <img src="images/profile.jpg" alt="Omid Armantalab" onerror="this.parentElement.innerHTML='OA'">
-      </div>
-      <div class="hero-card-info">
-        <h3>Omid Armantalab</h3>
-        <p>Graduate Research Assistant<br>University of Nebraska-Lincoln</p>
       </div>
       <div class="hero-social-col">
         <a href="mailto:oarmantalab2@huskers.unl.edu" class="hero-social-link">✉ &nbsp;Email</a>
@@ -374,7 +375,7 @@
       <p>
         I work with large-scale mobility datasets, survey data, and computational methods to
         understand how individuals and communities respond to policy, technology, and crisis.
-        My work has been published in leading journals including <em>journal of choice modelling</em>,
+        My work has been published in leading journals including <em>Transportation Research Part A</em>,
         <em>Transport Policy</em>, <em>Travel Behaviour and Society</em>, and
         <em>Transportation Research Record</em>.
       </p>
