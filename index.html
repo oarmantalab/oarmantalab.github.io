@@ -3,395 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omid Armantalab | Travel Behavior and Human Mobility</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<title>Omid Armantalab | Travel Behavior and Human Mobility Across Scales</title>
+<meta name="description" content="Omid Armantalab studies travel behavior and human mobility across scales, from the individual traveler to the whole city, using quantum-inspired representations, AI, and spatial models, with a focus on how behavior changes under disruption.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #1a2744;
-    --navy-mid: #243159;
-    --teal: #1d7d6b;
-    --teal-light: #e8f5f2;
-    --teal-mid: #2a9d87;
-    --gold: #c9913d;
-    --gold-light: #fdf4e7;
-    --text: #1c1c22;
-    --text-mid: #4a4a5a;
-    --text-muted: #7a7a8c;
-    --border: #e4e4ec;
-    --bg: #fafafa;
+    --navy: #16233d;
+    --navy-mid: #22335a;
+    --blue: #2a6fb0;
+    --blue-light: #eaf2fa;
+    --teal: #15806b;
+    --teal-light: #e6f4f0;
+    --gold: #b8822a;
+    --gold-light: #fbf2e2;
+    --orange: #c1551f;
+    --orange-light: #fdeee6;
+    --text: #15151c;
+    --text-mid: #474757;
+    --text-muted: #777789;
+    --border: #e3e3eb;
+    --border-soft: #eeeef4;
+    --bg: #fafafb;
     --bg-card: #ffffff;
     --serif: 'DM Serif Display', Georgia, serif;
-    --sans: 'DM Sans', system-ui, sans-serif;
+    --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --maxw: 1180px;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
   body {
     font-family: var(--sans);
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
-    font-size: 15px;
+    line-height: 1.65;
+    font-size: 15.5px;
     font-weight: 300;
+    -webkit-font-smoothing: antialiased;
   }
+  a { color: var(--teal); }
+  .wrap { max-width: var(--maxw); margin: 0 auto; }
 
-  /* ── NAV ── */
+  /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(250,250,250,0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(250,250,251,0.94);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
+    height: 62px;
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; height: 100%;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 2.5rem; height: 58px;
+    padding: 0 2rem;
   }
-  .nav-brand { font-family: var(--serif); font-size: 18px; color: var(--navy); text-decoration: none; }
-  .nav-right { display: flex; align-items: center; gap: 2rem; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-icons { display: flex; align-items: center; gap: 4px; padding-left: 1.4rem; border-left: 1px solid var(--border); }
-  .icon-btn { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-mid); transition: all 0.2s; }
-  .icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
-  .icon-btn:hover { background: var(--teal-light); color: var(--teal); }
-  .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 14px; font-weight: 400; letter-spacing: 0.01em; transition: color 0.2s; }
+  .nav-brand { font-family: var(--serif); font-size: 19px; color: var(--navy); text-decoration: none; letter-spacing: 0.01em; }
+  .nav-right { display: flex; align-items: center; gap: 1.7rem; }
+  .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 14px; font-weight: 400; transition: color 0.18s; }
   .nav-links a:hover { color: var(--teal); }
+  .nav-icons { display: flex; align-items: center; gap: 0.65rem; padding-left: 0.4rem; border-left: 1px solid var(--border); }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 7px;
+    color: var(--text-mid); text-decoration: none;
+    border: 1px solid var(--border); background: var(--bg-card);
+    transition: all 0.18s;
+  }
+  .icon-btn:hover { color: var(--navy); border-color: var(--navy); transform: translateY(-1px); }
+  .icon-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    padding-top: 58px;
-    overflow: hidden;
-    position: relative;
-    display: flex; align-items: center;
+  /* HERO */
+  .hero { position: relative; padding-top: 62px; background: linear-gradient(140deg, var(--navy) 0%, var(--navy-mid) 100%); overflow: hidden; }
+  .hero::after {
+    content: ''; position: absolute; right: -120px; top: -80px;
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(42,111,176,0.26) 0%, rgba(42,111,176,0) 70%);
+    pointer-events: none;
   }
-  .hero::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
-    z-index: 0;
-  }
-  .hero-left {
-    display: grid;
-    grid-template-columns: 1fr 390px;
-    gap: 6rem;
-    align-items: center;
-    padding: 5rem 7rem;
+  .hero-inner {
+    max-width: var(--maxw); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 330px; gap: 4.5rem;
+    align-items: center; padding: 5.5rem 2rem 5rem;
     position: relative; z-index: 1;
-    width: 100%;
   }
-  .hero-content { display: flex; flex-direction: column; gap: 1.6rem; }
-
-  .hero-photo-col {
-    display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
-  }
+  .hero-content { display: flex; flex-direction: column; gap: 1.5rem; }
+  .hero-eyebrow { font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: #5fbfa8; font-weight: 500; }
+  .hero-name { font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.9rem); color: #fff; line-height: 1.02; }
+  .hero-name em { font-style: italic; color: #9fc4bb; }
+  .hero-affil { font-size: 14.5px; color: #93aec6; font-weight: 300; }
+  .hero-divider { width: 52px; height: 2px; background: #2f9d85; border-radius: 2px; }
+  .hero-desc { font-size: 17px; color: #c2d2e0; line-height: 1.8; font-weight: 300; max-width: 610px; }
+  .hero-desc strong { color: #fff; font-weight: 500; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 7px; max-width: 610px; }
+  .hero-tag { font-size: 11.5px; padding: 5px 13px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.16); color: #a8c3d6; letter-spacing: 0.03em; }
+  .hero-photo-col { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
   .profile-img {
-    width: 364px; height: 364px; border-radius: 50%;
-    border: 4px solid rgba(255,255,255,0.18);
-    background: var(--teal-light); flex-shrink: 0;
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.16);
+    background: var(--teal-light); overflow: hidden; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--serif); font-size: 72px; color: var(--teal);
-    overflow: hidden;
+    font-family: var(--serif); font-size: 64px; color: var(--teal);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.22);
   }
   .profile-img img { width: 100%; height: 100%; object-fit: cover; }
-
-  .hero-social-col { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .hero-social-col { display: flex; flex-direction: column; gap: 7px; width: 100%; }
   .hero-social-link {
-    display: flex; align-items: center; gap: 8px;
-    padding: 9px 16px; border-radius: 8px; font-size: 13px;
-    text-decoration: none; color: #cdd8e8; font-weight: 400;
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 15px; border-radius: 8px; font-size: 13px;
+    text-decoration: none; color: #cbd8e6; font-weight: 400;
     border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06);
-    transition: all 0.2s;
+    transition: all 0.18s;
   }
-  .hero-social-link svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
-  .hero-social-link:hover { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.3); }
+  .hero-social-link:hover { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.32); }
+  .hero-social-link svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+  .hero-social-link.cv { background: #22806d; border-color: #22806d; color: #fff; font-weight: 500; margin-top: 4px; }
+  .hero-social-link.cv:hover { background: #1b6b5b; border-color: #1b6b5b; }
 
-  .hero-eyebrow {
-    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--teal-mid); font-weight: 400;
-  }
-  .hero-name {
-    font-family: var(--serif); font-size: clamp(3.2rem, 5.5vw, 5.5rem);
-    color: #ffffff; line-height: 1.0;
-  }
-  .hero-name em { font-style: italic; color: #a8c5be; }
-  .hero-affil { font-size: 15px; color: #7a9db0; font-weight: 300; letter-spacing: 0.01em; }
-  .hero-divider {
-    width: 48px; height: 2px; background: var(--teal-mid); border-radius: 2px;
-  }
-  .hero-desc {
-    font-size: 17px; color: #b0c4d4; line-height: 1.85; font-weight: 300;
-    max-width: 560px;
-  }
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hero-tag {
-    font-size: 12px; padding: 5px 13px; border-radius: 20px;
-    border: 1px solid rgba(255,255,255,0.12); color: #8aafc4;
-    font-weight: 400; letter-spacing: 0.03em;
-  }
-  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 10px 22px; border-radius: 6px; font-size: 14px;
-    font-family: var(--sans); font-weight: 400; text-decoration: none; cursor: pointer;
-    transition: all 0.2s; border: none; letter-spacing: 0.01em;
-  }
-  .btn-primary { background: var(--teal-mid); color: #fff; }
-  .btn-primary:hover { background: var(--teal); }
-  .btn-outline { background: transparent; color: #cdd8e8; border: 1px solid rgba(255,255,255,0.25); }
-  .btn-outline:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  /* SECTIONS */
+  section { padding: 5.5rem 2rem; }
+  section > .wrap { }
+  .alt { background: var(--bg-card); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); }
+  .section-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: 0.55rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.7rem); color: var(--navy); line-height: 1.18; margin-bottom: 0.9rem; }
+  .section-intro { font-size: 16px; color: var(--text-mid); line-height: 1.8; max-width: 780px; margin-bottom: 2.6rem; }
 
-  /* ── SECTIONS ── */
-  section { padding: 5rem 6rem; }
-  section:nth-child(even) { background: var(--bg-card); }
-  .section-label {
-    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--teal); font-weight: 500; margin-bottom: 0.6rem;
+  /* FIGURE FRAME */
+  .figure {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.6rem 1.6rem 1.1rem;
+    margin: 0 0 1.4rem;
   }
-  .section-title {
-    font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem);
-    color: var(--navy); line-height: 1.2; margin-bottom: 2.5rem;
-  }
+  .alt .figure { background: var(--bg); }
+  .figure svg { width: 100%; height: auto; display: block; }
+  .figure-scroll { }
+  .figure-hint { display: none; font-size: 11.5px; color: var(--text-muted); margin-top: 0.6rem; font-style: italic; }
+  .figure-caption { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border-soft); }
+  .figure-caption strong { color: var(--text-mid); font-weight: 500; }
 
-  /* ── ABOUT ── */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .about-text p { color: var(--text-mid); line-height: 1.8; margin-bottom: 1rem; font-size: 15px; }
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5rem; align-items: start; }
+  .about-text p { color: var(--text-mid); line-height: 1.85; margin-bottom: 1rem; }
   .about-text p:last-child { margin-bottom: 0; }
-  .research-pillars { display: flex; flex-direction: column; gap: 12px; }
-  .pillar {
-    display: flex; gap: 14px; align-items: flex-start;
-    padding: 16px 18px; background: var(--bg); border: 1px solid var(--border);
-    border-radius: 10px; border-left: 3px solid var(--teal);
-  }
-  .pillar-icon { width: 34px; height: 34px; border-radius: 8px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .pillar-icon svg { width: 18px; height: 18px; fill: var(--teal); }
-  .pillar-title { font-weight: 500; font-size: 14px; color: var(--navy); margin-bottom: 2px; }
-  .pillar-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+  .fact-list { display: flex; flex-direction: column; gap: 0; }
+  .fact-row { display: grid; grid-template-columns: 112px 1fr; gap: 1.2rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border-soft); font-size: 14px; }
+  .fact-row:first-child { border-top: 1px solid var(--border-soft); }
+  .fact-key { color: var(--text-muted); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 2px; }
+  .fact-val { color: var(--text); }
+  .fact-val span { display: block; font-size: 12.5px; color: var(--text-muted); }
 
-  /* ── NEWS ── */
-  .news-list { display: flex; flex-direction: column; gap: 0; }
-  .news-item {
-    display: grid; grid-template-columns: 90px 1fr;
-    gap: 1.5rem; padding: 1.4rem 0;
-    border-bottom: 1px solid var(--border);
-    align-items: start;
-  }
-  .news-item:first-child { border-top: 1px solid var(--border); }
-  .news-date { font-size: 12px; color: var(--text-muted); font-weight: 400; padding-top: 3px; line-height: 1.4; }
-  .news-badge {
-    display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 4px;
-    font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 5px;
-  }
-  .badge-pub { background: #e8f5f2; color: var(--teal); }
-  .badge-conf { background: #fdf4e7; color: var(--gold); }
-  .badge-award { background: #eef0f7; color: var(--navy); }
-  .badge-talk { background: #fce8e8; color: #b03030; }
-  .news-text { font-size: 14px; color: var(--text); line-height: 1.6; }
-  .news-text a { color: var(--teal); text-decoration: none; }
-  .news-text a:hover { text-decoration: underline; }
+  /* SCALE BLOCKS */
+  .chapter { padding: 2.2rem 0; border-top: 1px solid var(--border); }
+  .chapter:first-of-type { border-top: 2px solid var(--navy); }
+  .chapter-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .chapter-num { font-family: var(--serif); font-size: 15px; color: #fff; background: var(--navy); width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .chapter-scale { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; padding: 3px 10px; border-radius: 4px; }
+  .scale-individual { background: var(--blue-light); color: var(--blue); }
+  .scale-group { background: var(--gold-light); color: #8f6418; }
+  .scale-city { background: var(--teal-light); color: var(--teal); }
+  .scale-synth { background: #e9ecf4; color: var(--navy); }
+  .chapter-title { font-family: var(--serif); font-size: 21px; color: var(--navy); line-height: 1.3; }
+  .chapter-body { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; margin-top: 1.1rem; }
+  .chapter-text p { font-size: 14.5px; color: var(--text-mid); line-height: 1.8; margin-bottom: 0.8rem; }
+  .chapter-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 0.9rem; }
+  .meta-pill { font-size: 11.5px; padding: 4px 11px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); }
+  .alt .meta-pill { background: var(--bg-card); }
+  .meta-pill.link { color: var(--teal); border-color: #cfe5df; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.18s; }
+  .meta-pill.link:hover { background: var(--teal-light); border-color: var(--teal); }
+  .meta-pill.link svg { width: 12px; height: 12px; fill: currentColor; }
 
-  /* ── PUBLICATIONS ── */
-  .pub-filters { display: flex; gap: 8px; margin-bottom: 2rem; flex-wrap: wrap; }
+  /* THEMES */
+  .themes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .theme-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.5rem 1.6rem; transition: box-shadow 0.2s, transform 0.2s;
+    border-top: 3px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .alt .theme-card { background: var(--bg); }
+  .theme-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(20,30,60,0.07); }
+  .theme-card.t-blue { border-top-color: var(--blue); }
+  .theme-card.t-gold { border-top-color: var(--gold); }
+  .theme-card.t-teal { border-top-color: var(--teal); }
+  .theme-card.t-orange { border-top-color: var(--orange); }
+  .theme-icon { width: 34px; height: 34px; margin-bottom: 0.9rem; }
+  .theme-icon svg { width: 100%; height: 100%; }
+  .theme-title { font-weight: 600; font-size: 15px; color: var(--navy); margin-bottom: 0.4rem; }
+  .theme-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.7; }
+  .theme-methods { font-size: 12px; color: var(--text-muted); margin-top: auto; padding-top: 0.7rem; border-top: 1px solid var(--border-soft); }
+
+  /* NEWS */
+  .news-list { display: flex; flex-direction: column; }
+  .news-item { display: grid; grid-template-columns: 98px 1fr; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--border-soft); align-items: start; }
+  .news-item:first-child { border-top: 1px solid var(--border-soft); }
+  .news-date { font-size: 12px; color: var(--text-muted); padding-top: 4px; }
+  .news-badge { display: inline-block; font-size: 9.5px; padding: 2px 8px; border-radius: 4px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 5px; }
+  .badge-pub { background: var(--teal-light); color: var(--teal); }
+  .badge-conf { background: var(--gold-light); color: #8f6418; }
+  .badge-award { background: var(--blue-light); color: var(--blue); }
+  .badge-mile { background: var(--orange-light); color: var(--orange); }
+  .news-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+  .news-text a { color: var(--teal); text-decoration: none; border-bottom: 1px solid #cfe5df; }
+  .news-text a:hover { border-bottom-color: var(--teal); }
+
+  /* PUBLICATIONS */
+  .pub-filters { display: flex; gap: 8px; margin-bottom: 1.8rem; flex-wrap: wrap; }
   .pub-filter {
-    padding: 6px 16px; border-radius: 20px; font-size: 13px; cursor: pointer;
-    border: 1px solid var(--border); background: transparent; font-family: var(--sans);
-    color: var(--text-mid); transition: all 0.2s; font-weight: 400;
+    padding: 6px 15px; border-radius: 20px; font-size: 13px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--bg-card); font-family: var(--sans);
+    color: var(--text-mid); transition: all 0.18s; font-weight: 400;
   }
   .pub-filter.active { background: var(--navy); color: #fff; border-color: var(--navy); }
   .pub-filter:hover:not(.active) { border-color: var(--teal); color: var(--teal); }
-  .pub-list { display: flex; flex-direction: column; gap: 0; }
-  .pub-item {
-    display: grid; grid-template-columns: 36px 1fr;
-    gap: 1.2rem; padding: 1.4rem 0;
-    border-bottom: 1px solid var(--border); align-items: start;
-  }
-  .pub-item:first-child { border-top: 1px solid var(--border); }
-  .pub-num { font-family: var(--serif); font-size: 18px; color: var(--border); padding-top: 2px; }
-  .pub-title { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; line-height: 1.5; }
+  .pub-list { display: flex; flex-direction: column; }
+  .pub-item { display: grid; grid-template-columns: 34px 1fr; gap: 1.1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--border-soft); align-items: start; }
+  .pub-item:first-child { border-top: 1px solid var(--border-soft); }
+  .pub-num { font-family: var(--serif); font-size: 17px; color: #cfcfdb; padding-top: 1px; }
+  .pub-title { font-size: 14.5px; font-weight: 500; color: var(--navy); margin-bottom: 4px; line-height: 1.5; }
   .pub-title a { color: inherit; text-decoration: none; }
   .pub-title a:hover { color: var(--teal); }
-  .pub-authors { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
-  .pub-authors strong { color: var(--text-mid); font-weight: 500; }
+  .pub-authors { font-size: 13px; color: var(--text-muted); margin-bottom: 3px; }
+  .pub-authors strong { color: var(--text-mid); font-weight: 600; }
   .pub-venue { font-size: 13px; color: var(--text-mid); font-style: italic; }
-  .pub-links { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-  .pub-link { font-size: 11.5px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--border); color: var(--teal); text-decoration: none; font-weight: 500; transition: all 0.2s; }
-  .pub-link:hover { background: var(--teal-light); border-color: var(--teal-mid); }
-  .pub-note { font-size: 13px; color: var(--text-muted); margin: -0.6rem 0 1.4rem; }
-  .pub-note a { color: var(--teal); text-decoration: none; }
-  .status-press { background: #e8f5f2; color: var(--teal); }
-  .pub-status {
-    display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 4px;
-    font-weight: 500; letter-spacing: 0.03em; vertical-align: middle; margin-left: 6px;
-    font-style: normal;
+  .pub-status { display: inline-block; font-size: 9.5px; padding: 2px 7px; border-radius: 4px; font-weight: 600; letter-spacing: 0.05em; vertical-align: middle; margin-left: 6px; font-style: normal; text-transform: uppercase; }
+  .status-press { background: var(--teal-light); color: var(--teal); }
+  .status-review { background: var(--gold-light); color: #8f6418; }
+  .status-prep { background: #eceef3; color: var(--text-mid); }
+  .pub-links { display: flex; gap: 7px; margin-top: 7px; flex-wrap: wrap; }
+  .pub-link {
+    font-size: 11.5px; padding: 3px 10px; border-radius: 5px; text-decoration: none;
+    border: 1px solid var(--border); color: var(--text-mid); background: var(--bg-card);
+    display: inline-flex; align-items: center; gap: 5px; transition: all 0.18s;
   }
-  .status-review { background: #fdf4e7; color: var(--gold); }
-  .status-prep { background: #f5f5f5; color: var(--text-muted); }
+  .alt .pub-link { background: var(--bg); }
+  .pub-link:hover { border-color: var(--teal); color: var(--teal); }
+  .pub-link svg { width: 11px; height: 11px; fill: currentColor; }
+  .pub-note { font-size: 12.5px; color: var(--text-muted); margin-top: 1.4rem; }
 
-  /* ── PROJECTS ── */
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-  .project-card {
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 1.6rem; transition: box-shadow 0.2s, transform 0.2s;
-    position: relative; overflow: hidden;
-  }
-  .project-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  }
-  .project-card.teal::before { background: var(--teal-mid); }
-  .project-card.gold::before { background: var(--gold); }
-  .project-card.navy::before { background: var(--navy); }
-  .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
-  .project-tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-  .project-tag {
-    font-size: 10px; padding: 3px 9px; border-radius: 4px;
-    font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
-  }
-  .tag-teal { background: var(--teal-light); color: var(--teal); }
-  .tag-gold { background: var(--gold-light); color: #9a6a20; }
-  .tag-navy { background: #eef0f7; color: var(--navy); }
-  .tag-gray { background: #f2f2f5; color: var(--text-muted); }
-  .project-title { font-family: var(--serif); font-size: 17px; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
-  .project-desc { font-size: 13px; color: var(--text-mid); line-height: 1.65; }
+  /* TALKS */
+  .talks-year { display: grid; grid-template-columns: 70px 1fr; gap: 1.5rem; padding: 1.2rem 0; border-bottom: 1px solid var(--border-soft); }
+  .talks-year:first-child { border-top: 1px solid var(--border-soft); }
+  .talks-y { font-family: var(--serif); font-size: 20px; color: var(--navy); }
+  .talks-items { display: flex; flex-direction: column; gap: 0.7rem; }
+  .talk { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; }
+  .talk b { color: var(--text); font-weight: 500; }
+  .talk i { color: var(--text-muted); font-style: normal; font-size: 12.5px; display: block; }
 
-  /* ── TEACHING ── */
-  .teaching-list { display: flex; flex-direction: column; gap: 14px; }
-  .teaching-item {
-    display: grid; grid-template-columns: 1fr auto;
-    gap: 1rem; padding: 1.2rem 1.4rem;
-    background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-    align-items: center;
-  }
-  .teaching-course { font-weight: 500; font-size: 14px; color: var(--navy); margin-bottom: 2px; }
+  /* TEACHING */
+  .teaching-list { display: flex; flex-direction: column; gap: 12px; }
+  .teaching-item { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: 1.15rem 1.4rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; align-items: center; }
+  .alt .teaching-item { background: var(--bg); }
+  .teaching-course { font-weight: 500; font-size: 14.5px; color: var(--navy); margin-bottom: 2px; }
   .teaching-role { font-size: 13px; color: var(--text-muted); }
   .teaching-year { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+  .sub-head { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin: 2.2rem 0 1rem; }
 
-  /* ── AWARDS ── */
-  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .award-card {
-    padding: 1.2rem 1.4rem; background: var(--bg); border: 1px solid var(--border);
-    border-radius: 10px; display: flex; gap: 12px; align-items: flex-start;
-  }
-  .award-year { font-family: var(--serif); font-size: 20px; color: var(--border); flex-shrink: 0; padding-top: 1px; }
-  .award-name { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 2px; }
-  .award-org { font-size: 12px; color: var(--text-muted); }
+  /* AWARDS AND SERVICE */
+  .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3.5rem; align-items: start; }
+  .award-row { display: grid; grid-template-columns: 76px 1fr; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border-soft); }
+  .award-row:first-child { border-top: 1px solid var(--border-soft); }
+  .award-year { font-size: 13px; color: var(--text-muted); padding-top: 1px; }
+  .award-name { font-size: 14px; color: var(--text); font-weight: 400; }
+  .award-org { font-size: 12.5px; color: var(--text-muted); }
+  .service-block { margin-bottom: 1.6rem; }
+  .service-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .service-list li { font-size: 13.5px; color: var(--text-mid); padding-left: 1rem; position: relative; }
+  .service-list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); }
 
-  /* ── CONTACT ── */
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .contact-info { display: flex; flex-direction: column; gap: 14px; }
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.1rem; }
   .contact-row { display: flex; gap: 12px; align-items: flex-start; }
-  .contact-icon { width: 18px; height: 18px; fill: var(--teal); flex-shrink: 0; margin-top: 3px; }
-  .contact-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1px; }
-  .contact-val { font-size: 14px; color: var(--text); }
+  .contact-ic { width: 17px; height: 17px; flex-shrink: 0; margin-top: 4px; fill: var(--text-muted); }
+  .contact-label { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1px; }
+  .contact-val { font-size: 14.5px; color: var(--text); }
   .contact-val a { color: var(--teal); text-decoration: none; }
   .contact-val a:hover { text-decoration: underline; }
-  .connect-links { display: flex; flex-direction: column; gap: 10px; }
+  .connect-links { display: flex; flex-direction: column; gap: 9px; }
   .connect-link {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 16px; border-radius: 10px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 16px; border-radius: 10px;
     border: 1px solid var(--border); text-decoration: none;
-    color: var(--text-mid); font-size: 14px; font-weight: 400;
-    transition: all 0.2s; background: var(--bg);
+    color: var(--text-mid); font-size: 14px; transition: all 0.18s; background: var(--bg-card);
   }
+  .alt .connect-link { background: var(--bg); }
   .connect-link:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
-  .connect-link-icon { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+  .connect-link svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+  .connect-link span.sub { margin-left: auto; font-size: 12px; color: var(--text-muted); }
 
-  /* ── FOOTER ── */
-  footer {
-    background: var(--navy); color: #7a8eaa;
-    text-align: center; padding: 2rem 6rem;
-    font-size: 13px; border-top: 1px solid rgba(255,255,255,0.06);
-  }
-  footer a { color: #9ab4c8; text-decoration: none; }
+  /* FOOTER */
+  footer { background: var(--navy); color: #8fa3bd; padding: 2.4rem 2rem; font-size: 13px; }
+  .footer-inner { max-width: var(--maxw); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  footer a { color: #b2c6da; text-decoration: none; }
   footer a:hover { color: #fff; }
+  .footer-icons { display: flex; gap: 0.6rem; }
+  .footer-icons a { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.16); transition: all 0.18s; }
+  .footer-icons a:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.34); }
+  .footer-icons svg { width: 15px; height: 15px; fill: currentColor; }
 
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+  /* ANIMATION */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-eyebrow, .hero-name, .hero-desc, .hero-tags { animation: fadeUp 0.6s ease both; }
+  .hero-name { animation-delay: 0.08s; }
+  .hero-desc { animation-delay: 0.16s; }
+  .hero-tags { animation-delay: 0.24s; }
+
+  @media (max-width: 1000px) {
+    .nav-links { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.8rem; padding: 3rem 1.5rem 3.5rem; }
+    .hero-photo-col { order: -1; align-items: flex-start; }
+    .profile-img { width: 150px; height: 150px; font-size: 44px; }
+    .hero-social-col { flex-direction: row; flex-wrap: wrap; }
+    .hero-social-link { flex: 0 1 auto; }
+    section { padding: 3.5rem 1.5rem; }
+    .about-grid, .chapter-body, .contact-grid, .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .figure { padding: 1rem 0.9rem 0.8rem; }
+    .figure-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .figure-scroll svg { min-width: 660px; }
+    .figure-hint { display: block; }
+    .news-item, .pub-item, .talks-year { grid-template-columns: 1fr; gap: 0.4rem; }
+    .pub-num, .news-date, .talks-y { font-size: 12px; color: var(--text-muted); }
+    .teaching-item { grid-template-columns: 1fr; }
   }
-  .hero-eyebrow { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
-  .hero-name { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
-  .hero-desc { animation: fadeUp 0.6s ease both; animation-delay: 0.3s; }
-  .hero-tags { animation: fadeUp 0.6s ease both; animation-delay: 0.4s; }
-  .hero-cta { animation: fadeUp 0.6s ease both; animation-delay: 0.5s; }
-
-  @media (max-width: 900px) {
-    nav { padding: 0 1.5rem; }
-    .nav-links { gap: 1rem; }
-    .hero-left { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 3rem; }
-    .hero-photo-col { order: -1; }
-    .profile-img { width: 160px; height: 160px; font-size: 48px; }
-    section { padding: 3.5rem 2rem; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    footer { padding: 1.5rem 2rem; }
-  }
-
-  .section-intro { max-width: 760px; color: var(--text-mid); font-size: 15px; line-height: 1.8; margin: -1.4rem 0 2.2rem; }
-  .project-scale { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 500; margin-bottom: 6px; }
-  .project-methods { font-size: 11.5px; color: var(--text-muted); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
-  .sub-head { font-family: var(--serif); font-size: 20px; color: var(--navy); margin: 3rem 0 1.2rem; }
-  .talks-year { display: grid; grid-template-columns: 70px 1fr; gap: 1.2rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
-  .talks-year:first-child { border-top: 1px solid var(--border); }
-  .talks-y { font-family: var(--serif); font-size: 18px; color: var(--teal); }
-  .talk { font-size: 14px; color: var(--text); line-height: 1.55; margin-bottom: 8px; }
-  .talk:last-child { margin-bottom: 0; }
-  .talk i { display: block; font-size: 12.5px; color: var(--text-muted); font-style: normal; }
-  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 1.2rem; }
-  .info-card { padding: 1.3rem 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
-  .info-card h3 { font-family: var(--sans); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: 10px; }
-  .info-card ul { list-style: none; }
-  .info-card li { font-size: 13px; color: var(--text-mid); line-height: 1.55; padding: 5px 0; border-bottom: 1px solid var(--border); }
-  .info-card li:last-child { border-bottom: none; }
-  .teaching-role { max-width: 760px; }
-  @media (max-width: 900px) { .nav-icons { padding-left: 0.6rem; } .nav-links { display: none; } .section-intro { margin-top: -1rem; } .talks-year { grid-template-columns: 1fr; gap: 0.4rem; } }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<!-- Reusable icons -->
+<svg style="display:none" aria-hidden="true">
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.1-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4.2-8 5-8-5V6l8 5 8-5z"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M12 2 1 9l4 2.6V18l7 4 7-4v-6.4L23 9zm0 2.4 7.3 4.6L12 13.6 4.7 9zm-5 8.5 5 3.2 5-3.2v3.9l-5 2.9-5-2.9z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1m1.8 13.1H3.6V9h3.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0"/></symbol>
+  <symbol id="i-rg" viewBox="0 0 24 24"><path d="M19.6 0H4.4A4.4 4.4 0 0 0 0 4.4v15.2A4.4 4.4 0 0 0 4.4 24h15.2a4.4 4.4 0 0 0 4.4-4.4V4.4A4.4 4.4 0 0 0 19.6 0M8.4 13.4c-.6 0-1.2-.1-1.7-.3v4.3H5.1V6.8c.8-.3 1.9-.5 3.2-.5 2.7 0 4.1 1.3 4.1 3.4 0 2.3-1.7 3.7-4 3.7m8 4.3-2.3-4.1h-.1v4.1h-1.5V6.5h1.5v5.3h.1l2.3-5.3h1.7l-2.6 5.4 2.8 5.8z"/><path d="M8.3 7.6c-.6 0-1.1.1-1.6.2v4c.4.1.9.2 1.5.2 1.5 0 2.5-.9 2.5-2.3 0-1.3-.9-2.1-2.4-2.1"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 16 6 10h4V3h4v7h4zM4 18h16v3H4z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3zM19 19H5V5h5V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5h-2z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v3.3l7 3.8 7-3.8v-3.3l-7 3.8z"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></symbol>
-  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3zM19 19H5V5h5V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5h-2z"/></symbol>
-  <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9m0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5"/></symbol>
-  <symbol id="i-group" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m6.5 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6M9 13c-3.3 0-6 1.8-6 4v2h12v-2c0-2.2-2.7-4-6-4m6.5 0c-.5 0-1 0-1.4.1 1.2.9 1.9 2.1 1.9 3.4V19h5v-2c0-2.2-2.2-4-5.5-4"/></symbol>
-  <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21V9l5-3v15zm7 0V3l7 3v15zm9 0V11l3 1.5V21zM12 8v2h3V8zm0 4v2h3v-2zm0 4v2h3v-2z"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
 </svg>
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-brand">Omid Armantalab</a>
-  <div class="nav-right">
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#news">News</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#projects">Research</a></li>
-      <li><a href="#teaching">Teaching</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-icons">
-      <a href="https://github.com/oarmantalab" target="_blank" rel="noopener" class="icon-btn" title="GitHub" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
-      <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" rel="noopener" class="icon-btn" title="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a>
-      <a href="files/CV_Armantalab.pdf" class="icon-btn" title="Download CV" aria-label="Download CV"><svg><use href="#i-dl"/></svg></a>
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">Omid Armantalab</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-icons">
+        <a href="https://github.com/oarmantalab" target="_blank" rel="noopener" class="icon-btn" title="GitHub" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+        <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" rel="noopener" class="icon-btn" title="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a>
+        <a href="files/CV_Armantalab.pdf" class="icon-btn" title="Download CV" aria-label="Download CV"><svg><use href="#i-dl"/></svg></a>
+      </div>
     </div>
   </div>
 </nav>
 
 <!-- HERO -->
-<div class="hero">
-  <div class="hero-left">
+<div class="hero" id="top">
+  <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-eyebrow">Ph.D. Candidate · Transportation Engineering</div>
+      <div class="hero-eyebrow">Ph.D. Candidate &nbsp;·&nbsp; Transportation Engineering</div>
       <h1 class="hero-name">Omid<br><em>Armantalab</em></h1>
       <div class="hero-affil">Graduate Research Assistant &nbsp;·&nbsp; University of Nebraska Lincoln</div>
       <div class="hero-divider"></div>
       <p class="hero-desc">
-        I study <strong style="font-weight:500;color:#dbe6ee">travel behavior and human mobility across scales</strong>, from how one traveler
+        I study <strong>travel behavior and human mobility across scales</strong>, from how one traveler
         decides and changes over time to how an entire city moves, and how both hold up under disruption.
-        I build these representations with quantum-inspired models and AI, and I study the
+        I build these representations with <strong>quantum-inspired models and AI</strong>, and I study the
         technologies that reshape travel, from electric to autonomous vehicles.
       </p>
       <div class="hero-tags">
@@ -401,6 +386,7 @@
         <span class="hero-tag">Machine Learning</span>
         <span class="hero-tag">Mobility Under Disruption</span>
         <span class="hero-tag">Technology Adoption</span>
+        <span class="hero-tag">Urban Scaling</span>
       </div>
     </div>
     <div class="hero-photo-col">
@@ -412,7 +398,7 @@
         <a href="https://github.com/oarmantalab" target="_blank" rel="noopener" class="hero-social-link"><svg><use href="#i-github"/></svg> GitHub</a>
         <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" rel="noopener" class="hero-social-link"><svg><use href="#i-scholar"/></svg> Google Scholar</a>
         <a href="https://www.linkedin.com/in/omid-armantalab-087145197" target="_blank" rel="noopener" class="hero-social-link"><svg><use href="#i-linkedin"/></svg> LinkedIn</a>
-        <a href="files/CV_Armantalab.pdf" download class="hero-social-link" style="margin-top: 4px; background: var(--teal-mid); border-color: var(--teal-mid); color: #ffffff; font-weight: 500;"><svg><use href="#i-dl"/></svg> Download CV</a>
+        <a href="files/CV_Armantalab.pdf" class="hero-social-link cv"><svg><use href="#i-dl"/></svg> Download CV</a>
       </div>
     </div>
   </div>
@@ -420,573 +406,1060 @@
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="section-label">Background</div>
-  <h2 class="section-title">About Me</h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>
-        I am a Ph.D. candidate in Transportation Engineering at the University of Nebraska Lincoln,
-        with a minor in Statistics, advised by Wissam Kontar. My work asks one question at three
-        scales: what is the right way to represent travel behavior, and how much of it survives a disruption.
-      </p>
-      <p>
-        My answer is a dynamic state representation that is quantum-inspired and estimated with machine
-        learning, written for one traveler, composed into behavioral groups and aggregated into the
-        regularities of a whole city. Alongside it I model the forces that reshape travel, above all the
-        adoption of electric and autonomous vehicles. I hold an M.S. from Amirkabir University of
-        Technology and a B.S. from Kharazmi University.
-      </p>
+  <div class="wrap">
+    <div class="section-label">Background</div>
+    <h2 class="section-title">About</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I am a Ph.D. candidate in Transportation Engineering at the University of Nebraska Lincoln,
+          with a minor in Statistics, advised by Wissam Kontar. My work asks one question at three
+          different scales: what is the right way to represent travel behavior, and how much of that
+          behavior survives a disruption.
+        </p>
+        <p>
+          The answer I develop is a dynamic state representation. A traveler is described not by one
+          fixed set of preferences but by a state that carries several competing tendencies at once,
+          responds to context, and updates as the day unfolds. That state is quantum-inspired and
+          estimated with machine learning, and the same logic scales from one traveler to behavioral
+          groups and on to the regularities that govern a whole city. Alongside it I model the forces
+          that reshape travel in the first place, above all the adoption of electric and autonomous
+          vehicles.
+        </p>
+      </div>
+      <div class="fact-list">
+        <div class="fact-row">
+          <div class="fact-key">Position</div>
+          <div class="fact-val">Ph.D. Candidate, Transportation Engineering<span>Graduate Research Assistant, University of Nebraska Lincoln</span></div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Advisor</div>
+          <div class="fact-val">Wissam Kontar</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Education</div>
+          <div class="fact-val">M.S., Amirkabir University of Technology<span>B.S., Kharazmi University</span></div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Minor</div>
+          <div class="fact-val">Statistics</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Record</div>
+          <div class="fact-val">8 published or in press, 8 in review or in preparation<span>15 conference presentations, 4.0 GPA</span></div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Data</div>
+          <div class="fact-val">YJMob100K, TimeUse+, NHTS and PSRC surveys, NDOT crash records, stated preference surveys</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Code</div>
+          <div class="fact-val"><a href="https://github.com/oarmantalab" target="_blank" rel="noopener">github.com/oarmantalab</a><span>Replication code for the quantum, emergency mobility and EV adoption papers</span></div>
+        </div>
+      </div>
     </div>
-    <div class="research-pillars">
-      <div class="pillar">
-        <div class="pillar-icon"><svg><use href="#i-person"/></svg></div>
-        <div>
-          <div class="pillar-title">Individual: Travelers as Dynamic States</div>
-          <div class="pillar-desc">Competing tendencies, activated by context and updated day by day with a quantum-inspired representation</div>
+  </div>
+</section>
+
+<!-- RESEARCH PROGRAM -->
+<section id="research" class="alt">
+  <div class="wrap">
+    <div class="section-label">Research Program</div>
+    <h2 class="section-title">Travel behavior and mobility across scales</h2>
+    <p class="section-intro">
+      Travel behavior is usually studied at one scale at a time. An individual choice model says nothing
+      about the city, and a city-level mobility law says nothing about the traveler inside it. My work
+      treats the scales as one object: a representation of behavior that can be written for a person,
+      composed into a group, and aggregated into a city, with disruption acting on all three at once.
+    </p>
+
+    <div class="figure">
+      <div class="figure-scroll"><svg viewBox="0 0 1000 446" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Diagram of the research program: disruption acting on three scales of mobility, supported by quantum-inspired and machine learning methods">
+        <!-- disruption band -->
+        <rect x="70" y="26" width="860" height="46" rx="9" fill="#fdeee6" stroke="#eab79e"/>
+        <text x="500" y="55" text-anchor="middle" font-size="15.5" font-weight="500" fill="#a9481a">Disruption: emergencies, typhoons, policy and technology shocks</text>
+        <g stroke="#c1551f" stroke-width="1.6" fill="none" opacity="0.75">
+          <path d="M180 72 L180 110"/><path d="M500 72 L500 110"/><path d="M820 72 L820 110"/>
+        </g>
+        <g fill="#c1551f" opacity="0.75">
+          <path d="M180 118 l-5 -9 h10 z"/><path d="M500 118 l-5 -9 h10 z"/><path d="M820 118 l-5 -9 h10 z"/>
+        </g>
+
+        <!-- panel 1 : traveler -->
+        <rect x="70" y="122" width="220" height="190" rx="12" fill="#ffffff" stroke="#dfdfe9"/>
+        <rect x="70" y="122" width="220" height="4" rx="2" fill="#2a6fb0"/>
+        <text x="90" y="152" font-size="11" font-weight="600" letter-spacing="1.6" fill="#2a6fb0">INDIVIDUAL</text>
+        <text x="90" y="178" font-size="19" font-weight="500" fill="#16233d">One traveler</text>
+        <g>
+          <rect x="95" y="212" width="16" height="16" rx="3" fill="#16233d"/>
+          <polyline points="103,220 139,198 175,226 211,200 247,220" fill="none" stroke="#2a6fb0" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="139" cy="198" r="6" fill="#2a6fb0"/>
+          <circle cx="175" cy="226" r="6" fill="#2a6fb0"/>
+          <circle cx="211" cy="200" r="6" fill="#2a6fb0"/>
+          <circle cx="247" cy="220" r="6" fill="#2a6fb0"/>
+        </g>
+        <text x="90" y="268" font-size="13" fill="#474757">A state holding several</text>
+        <text x="90" y="287" font-size="13" fill="#474757">tendencies, updated daily</text>
+
+        <!-- arrow 1 -->
+        <text x="340" y="202" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#777789">COMPOSE</text>
+        <path d="M298 217 L374 217" stroke="#9a9aad" stroke-width="1.6" fill="none"/>
+        <path d="M382 217 l-10 -5 v10 z" fill="#9a9aad"/>
+
+        <!-- panel 2 : group -->
+        <rect x="390" y="122" width="220" height="190" rx="12" fill="#ffffff" stroke="#dfdfe9"/>
+        <rect x="390" y="122" width="220" height="4" rx="2" fill="#b8822a"/>
+        <text x="410" y="152" font-size="11" font-weight="600" letter-spacing="1.6" fill="#8f6418">GROUP</text>
+        <text x="410" y="178" font-size="19" font-weight="500" fill="#16233d">Behavioral groups</text>
+        <g>
+          <circle cx="447" cy="212" r="25" fill="none" stroke="#b8822a" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="439" cy="205" r="4.5" fill="#b8822a"/><circle cx="456" cy="208" r="4.5" fill="#b8822a"/>
+          <circle cx="444" cy="221" r="4.5" fill="#b8822a"/><circle cx="459" cy="222" r="4.5" fill="#b8822a"/>
+          <circle cx="450" cy="196" r="4.5" fill="#b8822a"/>
+          <circle cx="512" cy="188" r="4.5" fill="#c1551f"/><circle cx="548" cy="200" r="4.5" fill="#c1551f"/>
+          <circle cx="505" cy="220" r="4.5" fill="#c1551f"/><circle cx="543" cy="231" r="4.5" fill="#c1551f"/>
+          <circle cx="574" cy="210" r="4.5" fill="#c1551f"/><circle cx="523" cy="241" r="4.5" fill="#c1551f"/>
+        </g>
+        <text x="410" y="268" font-size="13" fill="#474757">Returners stay close,</text>
+        <text x="410" y="287" font-size="13" fill="#474757">explorers find new places</text>
+
+        <!-- arrow 2 -->
+        <text x="660" y="202" text-anchor="middle" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="#777789">AGGREGATE</text>
+        <path d="M618 217 L694 217" stroke="#9a9aad" stroke-width="1.6" fill="none"/>
+        <path d="M702 217 l-10 -5 v10 z" fill="#9a9aad"/>
+
+        <!-- panel 3 : city -->
+        <rect x="710" y="122" width="220" height="190" rx="12" fill="#ffffff" stroke="#dfdfe9"/>
+        <rect x="710" y="122" width="220" height="4" rx="2" fill="#15806b"/>
+        <text x="730" y="152" font-size="11" font-weight="600" letter-spacing="1.6" fill="#15806b">CITY</text>
+        <text x="730" y="178" font-size="19" font-weight="500" fill="#16233d">A whole city</text>
+        <g fill="#15806b">
+          <rect x="730" y="192" width="22" height="22" rx="3" opacity="0.30"/>
+          <rect x="758" y="192" width="22" height="22" rx="3" opacity="0.55"/>
+          <rect x="786" y="192" width="22" height="22" rx="3" opacity="0.85"/>
+          <rect x="814" y="192" width="22" height="22" rx="3" opacity="0.55"/>
+          <rect x="842" y="192" width="22" height="22" rx="3" opacity="0.30"/>
+          <rect x="730" y="220" width="22" height="22" rx="3" opacity="0.45"/>
+          <rect x="758" y="220" width="22" height="22" rx="3" opacity="0.80"/>
+          <rect x="786" y="220" width="22" height="22" rx="3" opacity="1"/>
+          <rect x="814" y="220" width="22" height="22" rx="3" opacity="0.80"/>
+          <rect x="842" y="220" width="22" height="22" rx="3" opacity="0.45"/>
+        </g>
+        <text x="730" y="268" font-size="13" fill="#474757">Population regularities</text>
+        <text x="730" y="287" font-size="13" fill="#474757">that scale with city size</text>
+
+        <!-- methods band -->
+        <g stroke="#15806b" stroke-width="1.6" fill="none" opacity="0.6">
+          <path d="M180 342 L180 318"/><path d="M500 342 L500 318"/><path d="M820 342 L820 318"/>
+        </g>
+        <g fill="#15806b" opacity="0.6">
+          <path d="M180 312 l-5 9 h10 z"/><path d="M500 312 l-5 9 h10 z"/><path d="M820 312 l-5 9 h10 z"/>
+        </g>
+        <rect x="70" y="346" width="860" height="78" rx="9" fill="#16233d"/>
+        <text x="96" y="375" font-size="11" font-weight="600" letter-spacing="1.6" fill="#7fb6a8">REPRESENTATION AND METHODS</text>
+        <g font-size="13.5" fill="#dde6f0">
+          <rect x="94" y="386" width="212" height="26" rx="13" fill="none" stroke="rgba(255,255,255,0.3)"/>
+          <text x="200" y="403.5" text-anchor="middle">Quantum-inspired states</text>
+          <rect x="320" y="386" width="190" height="26" rx="13" fill="none" stroke="rgba(255,255,255,0.3)"/>
+          <text x="415" y="403.5" text-anchor="middle">Machine learning</text>
+          <rect x="524" y="386" width="188" height="26" rx="13" fill="none" stroke="rgba(255,255,255,0.3)"/>
+          <text x="618" y="403.5" text-anchor="middle">Bayesian inference</text>
+          <rect x="726" y="386" width="180" height="26" rx="13" fill="none" stroke="rgba(255,255,255,0.3)"/>
+          <text x="816" y="403.5" text-anchor="middle">Spatial models</text>
+        </g>
+      </svg>
+      </div>
+          <div class="figure-hint">Scroll sideways to see the whole figure.</div>
+          <div class="figure-caption">
+        <strong>The research program.</strong> One representation, read at three scales. Disruption enters from
+        above and is measured at every scale, while the methods below supply the state representation and the
+        estimation that make the three readings comparable.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE SCALES -->
+<section id="scales">
+  <div class="wrap">
+    <div class="section-label">Three Scales</div>
+    <h2 class="section-title">From travelers to cities</h2>
+    <p class="section-intro">
+      The same question asked three times, of one traveler, of behavioral groups, and of a whole city:
+      what is the right way to represent travel behavior, and how much of it survives a disruption.
+    </p>
+
+    <!-- INDIVIDUAL -->
+    <div class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-scale scale-individual">Individual scale</span>
+        <span class="chapter-title">A quantum-inspired representation of travel behavior</span>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-text">
+          <p>
+            Standard choice models give a traveler one set of preferences and ask which alternative wins.
+            That framing struggles with two things people plainly do: carry competing tendencies at the
+            same time, and change which tendency is active as context changes.
+          </p>
+          <p>
+            I represent a traveler as a state in a feature space, written as a density matrix. Activity
+            and context variables are lifted with random Fourier features, the state is activated by the
+            context of the moment, and choice probabilities come from the Born rule. The state is then
+            updated, so the representation evolves day by day rather than being re-estimated from scratch.
+          </p>
+          <p>
+            Estimated on TimeUse+, a smartphone-based survey of daily travel and time use collected in
+            Switzerland, the representation tracks within-person change that a fixed-preference model
+            cannot express, while remaining a probability model that can be scored and compared.
+          </p>
+          <div class="chapter-meta">
+            <span class="meta-pill">TimeUse+, Switzerland</span>
+            <span class="meta-pill">Density matrices and the Born rule</span>
+            <span class="meta-pill">Random Fourier features</span>
+            <span class="meta-pill">Under review, Transportation Research Part C</span>
+            <a href="https://github.com/oarmantalab/A-Quantum-Inspired-Representation-of-Dynamic-Travel-Behavior" target="_blank" rel="noopener" class="meta-pill link"><svg><use href="#i-github"/></svg> Code</a>
+          </div>
+        </div>
+        <div class="figure">
+          <div class="figure-scroll"><svg viewBox="0 0 560 352" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Four step pipeline: activities and context, lift to a feature space, state as a density matrix, score and update">
+            <!-- step 1 -->
+            <rect x="26" y="18" width="430" height="56" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
+            <circle cx="56" cy="46" r="13" fill="#eaf2fa"/><text x="56" y="51" text-anchor="middle" font-size="13" font-weight="600" fill="#2a6fb0">1</text>
+            <text x="80" y="42" font-size="14.5" font-weight="500" fill="#16233d">Activities, timing and context</text>
+            <text x="80" y="61" font-size="12.5" fill="#777789">what the traveler did, when, and under what conditions</text>
+            <path d="M241 74 L241 92" stroke="#b9b9c8" stroke-width="1.5"/><path d="M241 98 l-5 -9 h10 z" fill="#b9b9c8"/>
+            <!-- step 2 -->
+            <rect x="26" y="100" width="430" height="56" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
+            <circle cx="56" cy="128" r="13" fill="#eaf2fa"/><text x="56" y="133" text-anchor="middle" font-size="13" font-weight="600" fill="#2a6fb0">2</text>
+            <text x="80" y="124" font-size="14.5" font-weight="500" fill="#16233d">Lift into a feature space</text>
+            <text x="80" y="143" font-size="12.5" fill="#777789">random Fourier features give a nonlinear embedding</text>
+            <path d="M241 156 L241 174" stroke="#b9b9c8" stroke-width="1.5"/><path d="M241 180 l-5 -9 h10 z" fill="#b9b9c8"/>
+            <!-- step 3 -->
+            <rect x="26" y="182" width="430" height="68" rx="9" fill="#ffffff" stroke="#2a6fb0" stroke-width="1.6"/>
+            <circle cx="56" cy="216" r="13" fill="#2a6fb0"/><text x="56" y="221" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">3</text>
+            <text x="80" y="206" font-size="14.5" font-weight="500" fill="#16233d">The state, as a density matrix</text>
+            <text x="80" y="225" font-size="12.5" fill="#777789">several tendencies held at once, with their</text>
+            <text x="80" y="241" font-size="12.5" fill="#777789">overlaps kept in the off diagonal</text>
+            <g fill="#2a6fb0">
+              <rect x="376" y="192" width="14" height="14" rx="2" opacity="1"/><rect x="394" y="192" width="14" height="14" rx="2" opacity="0.4"/><rect x="412" y="192" width="14" height="14" rx="2" opacity="0.25"/>
+              <rect x="376" y="210" width="14" height="14" rx="2" opacity="0.4"/><rect x="394" y="210" width="14" height="14" rx="2" opacity="0.85"/><rect x="412" y="210" width="14" height="14" rx="2" opacity="0.5"/>
+              <rect x="376" y="228" width="14" height="14" rx="2" opacity="0.25"/><rect x="394" y="228" width="14" height="14" rx="2" opacity="0.5"/><rect x="412" y="228" width="14" height="14" rx="2" opacity="0.7"/>
+            </g>
+            <path d="M241 250 L241 268" stroke="#b9b9c8" stroke-width="1.5"/><path d="M241 274 l-5 -9 h10 z" fill="#b9b9c8"/>
+            <!-- step 4 -->
+            <rect x="26" y="276" width="430" height="56" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
+            <circle cx="56" cy="304" r="13" fill="#eaf2fa"/><text x="56" y="309" text-anchor="middle" font-size="13" font-weight="600" fill="#2a6fb0">4</text>
+            <text x="80" y="300" font-size="14.5" font-weight="500" fill="#16233d">Score the choice, then update the state</text>
+            <text x="80" y="319" font-size="12.5" fill="#777789">the Born rule gives probabilities, the day revises the state</text>
+            <!-- feedback loop -->
+            <path d="M462 304 C 510 304, 510 216, 468 216" fill="none" stroke="#2a6fb0" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <path d="M462 216 l9 -5 v10 z" fill="#2a6fb0"/>
+            <text x="524" y="268" font-size="11.5" fill="#2a6fb0" transform="rotate(-90 524 268)" text-anchor="middle">each new day</text>
+          </svg>
+          </div>
+          <div class="figure-hint">Scroll sideways to see the whole figure.</div>
+          <div class="figure-caption">
+            <strong>The traveler as a state.</strong> Context activates
+            the state, the Born rule turns it into choice probabilities, and each observed day revises it.
+          </div>
         </div>
       </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg><use href="#i-group"/></svg></div>
-        <div>
-          <div class="pillar-title">Group: Behavioral Patterns</div>
-          <div class="pillar-desc">Returners and explorers, activity pattern clustering, and how groups shift during emergencies</div>
+    </div>
+
+    <!-- GROUP -->
+    <div class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-scale scale-group">Group scale</span>
+        <span class="chapter-title">Mobility behavior during an extended emergency</span>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-text">
+          <p>
+            Emergencies are usually studied as a short shock followed by a return to normal. Using
+            YJMob100K, a large set of anonymized mobility traces, I follow behavior across an extended
+            emergency period instead, long enough to see whether what changes actually changes back.
+          </p>
+          <p>
+            Travelers split into returners, who revisit a small and stable set of places, and explorers,
+            who keep adding new ones. Measuring each group with radius of gyration and visitation
+            statistics shows that the split itself moves during the emergency, and that the recovery is
+            partial: the composition of the population does not simply snap back to where it started.
+          </p>
+          <p>
+            The result matters for how we read accessibility after a crisis. A city can look recovered in
+            aggregate while the balance of behavior inside it has shifted, which changes what a local
+            amenity is worth and who benefits from it.
+          </p>
+          <div class="chapter-meta">
+            <span class="meta-pill">YJMob100K mobility traces</span>
+            <span class="meta-pill">Returners and explorers</span>
+            <span class="meta-pill">Radius of gyration</span>
+            <span class="meta-pill">In press, Transportation Research Interdisciplinary Perspectives</span>
+            <a href="https://arxiv.org/abs/2510.00469" target="_blank" rel="noopener" class="meta-pill link"><svg><use href="#i-ext"/></svg> Preprint</a>
+            <a href="https://github.com/oarmantalab/Mobility-Behavior-Evolution-During-an-Emergency" target="_blank" rel="noopener" class="meta-pill link"><svg><use href="#i-github"/></svg> Code</a>
+          </div>
+        </div>
+        <div class="figure">
+          <div class="figure-scroll"><svg viewBox="0 0 560 378" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Returners revisit a small set of places while explorers keep adding new ones, and the balance between the two groups shifts over an emergency">
+            <text x="30" y="22" font-size="12.5" font-weight="600" letter-spacing="1.1" fill="#8f6418">RETURNER</text>
+            <text x="300" y="22" font-size="12.5" font-weight="600" letter-spacing="1.1" fill="#c1551f">EXPLORER</text>
+            <rect x="26" y="32" width="244" height="148" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
+            <rect x="290" y="32" width="244" height="148" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
+            <!-- returner: tight loop -->
+            <g>
+              <circle cx="148" cy="106" r="46" fill="none" stroke="#b8822a" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
+              <path d="M148 106 L118 78 M148 106 L182 84 M148 106 L176 134 M148 106 L112 128" stroke="#b8822a" stroke-width="1.6"/>
+              <path d="M118 78 L182 84 M176 134 L112 128" stroke="#b8822a" stroke-width="1" opacity="0.5"/>
+              <circle cx="118" cy="78" r="6" fill="#b8822a"/><circle cx="182" cy="84" r="6" fill="#b8822a"/>
+              <circle cx="176" cy="134" r="6" fill="#b8822a"/><circle cx="112" cy="128" r="6" fill="#b8822a"/>
+              <rect x="140" y="98" width="17" height="17" rx="3" fill="#16233d"/>
+              <text x="148" y="200" text-anchor="middle" font-size="12" fill="#777789">a small, stable set of places</text>
+            </g>
+            <!-- explorer: spread -->
+            <g>
+              <path d="M412 106 L352 64 M412 106 L470 58 M412 106 L498 104 M412 106 L452 150 M412 106 L336 132 M412 106 L376 162" stroke="#c1551f" stroke-width="1.4"/>
+              <circle cx="352" cy="64" r="5.5" fill="#c1551f"/><circle cx="470" cy="58" r="5.5" fill="#c1551f"/>
+              <circle cx="498" cy="104" r="5.5" fill="#c1551f"/><circle cx="452" cy="150" r="5.5" fill="#c1551f"/>
+              <circle cx="336" cy="132" r="5.5" fill="#c1551f"/><circle cx="376" cy="162" r="5.5" fill="#c1551f"/>
+              <rect x="404" y="98" width="17" height="17" rx="3" fill="#16233d"/>
+              <text x="412" y="200" text-anchor="middle" font-size="12" fill="#777789">new places keep being added</text>
+            </g>
+            <!-- composition shift -->
+            <text x="30" y="238" font-size="13" font-weight="500" fill="#16233d">The balance shifts, and does not fully return</text>
+            <g>
+              <!-- before -->
+              <rect x="40" y="262" width="96" height="38" fill="#c1551f" opacity="0.85"/>
+              <rect x="40" y="300" width="96" height="52" fill="#b8822a" opacity="0.9"/>
+              <!-- during -->
+              <rect x="186" y="262" width="96" height="20" fill="#c1551f" opacity="0.85"/>
+              <rect x="186" y="282" width="96" height="70" fill="#b8822a" opacity="0.9"/>
+              <!-- after -->
+              <rect x="332" y="262" width="96" height="30" fill="#c1551f" opacity="0.85"/>
+              <rect x="332" y="292" width="96" height="60" fill="#b8822a" opacity="0.9"/>
+              <text x="88" y="370" text-anchor="middle" font-size="12.5" fill="#474757">Before</text>
+              <text x="234" y="370" text-anchor="middle" font-size="12.5" fill="#474757">During</text>
+              <text x="380" y="370" text-anchor="middle" font-size="12.5" fill="#474757">After</text>
+            </g>
+            <g>
+              <rect x="446" y="272" width="12" height="12" rx="2" fill="#c1551f" opacity="0.85"/>
+              <text x="464" y="282" font-size="11.5" fill="#474757">explorers</text>
+              <rect x="446" y="298" width="12" height="12" rx="2" fill="#b8822a" opacity="0.9"/>
+              <text x="464" y="308" font-size="11.5" fill="#474757">returners</text>
+            </g>
+          </svg>
+          </div>
+          <div class="figure-hint">Scroll sideways to see the whole figure.</div>
+          <div class="figure-caption">
+            <strong>Two behavioral groups, measured from mobility traces.</strong> Bar heights are
+            schematic and show the direction of the result: the share of returners rises during the
+            emergency and only partly recovers afterwards.
+          </div>
         </div>
       </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg><use href="#i-city"/></svg></div>
-        <div>
-          <div class="pillar-title">City: Scaling and Resilience</div>
-          <div class="pillar-desc">Urban scaling laws and whether the rules that govern city activity hold under disruption</div>
+    </div>
+
+    <!-- CITY -->
+    <div class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-scale scale-city">City scale</span>
+        <span class="chapter-title">Urban population scaling laws under disruption</span>
+      </div>
+      <div class="chapter-body">
+        <div class="chapter-text">
+          <p>
+            Cities obey scaling laws: activity grows with population in a regular way, and the exponent of
+            that relationship is remarkably stable across places. What has not been tested is whether the
+            laws themselves survive a disruption, or whether they are a feature of ordinary conditions only.
+          </p>
+          <p>
+            I test this directly, measuring population and activity scaling before, during and after
+            emergency periods in Japan, Manila and Phoenix. The exponent is the quantity of interest:
+            if it holds, the city reorganizes without changing the rule that relates its size to its
+            activity, which is a much stronger form of resilience than a simple return to pre-event levels.
+          </p>
+          <p>
+            Treating the exponent as the resilience measure gives planners something comparable across
+            cities and across events, rather than one recovery curve per place.
+          </p>
+          <div class="chapter-meta">
+            <span class="meta-pill">Japan, Manila and Phoenix</span>
+            <span class="meta-pill">Urban scaling exponents</span>
+            <span class="meta-pill">Detrended fluctuation analysis</span>
+            <span class="meta-pill">Manuscript in preparation for submission</span>
+          </div>
+        </div>
+        <div class="figure">
+          <div class="figure-scroll"><svg viewBox="0 0 560 340" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Log-log plot of activity against city size, showing the same scaling slope during an emergency at a lower level">
+            <!-- axes -->
+            <line x1="70" y1="40" x2="70" y2="272" stroke="#c6c6d4" stroke-width="1.3"/>
+            <line x1="70" y1="272" x2="524" y2="272" stroke="#c6c6d4" stroke-width="1.3"/>
+            <g stroke="#eeeef4" stroke-width="1">
+              <line x1="70" y1="214" x2="524" y2="214"/><line x1="70" y1="156" x2="524" y2="156"/><line x1="70" y1="98" x2="524" y2="98"/>
+            </g>
+            <!-- normal line -->
+            <line x1="104" y1="222" x2="498" y2="68" stroke="#15806b" stroke-width="2.4"/>
+            <g fill="#15806b">
+              <circle cx="128" cy="210" r="4.5"/><circle cx="186" cy="191" r="4.5"/><circle cx="238" cy="166" r="4.5"/>
+              <circle cx="296" cy="150" r="4.5"/><circle cx="352" cy="124" r="4.5"/><circle cx="416" cy="106" r="4.5"/>
+              <circle cx="470" cy="80" r="4.5"/>
+            </g>
+            <!-- emergency line -->
+            <line x1="104" y1="256" x2="498" y2="102" stroke="#c1551f" stroke-width="2.2" stroke-dasharray="7 5"/>
+            <g fill="#c1551f" opacity="0.9">
+              <circle cx="128" cy="247" r="4.2"/><circle cx="186" cy="228" r="4.2"/><circle cx="238" cy="198" r="4.2"/>
+              <circle cx="296" cy="186" r="4.2"/><circle cx="352" cy="158" r="4.2"/><circle cx="416" cy="138" r="4.2"/>
+              <circle cx="470" cy="116" r="4.2"/>
+            </g>
+            <!-- slope marker -->
+            <g stroke="#16233d" stroke-width="1.2" fill="none">
+              <path d="M392 196 L448 196 L448 174"/>
+            </g>
+            <text x="420" y="214" text-anchor="middle" font-size="12.5" fill="#16233d">slope</text>
+            <text x="466" y="190" font-size="13.5" font-weight="500" fill="#16233d">&#946;</text>
+            <!-- legend -->
+            <g>
+              <line x1="92" y1="52" x2="124" y2="52" stroke="#15806b" stroke-width="2.4"/>
+              <text x="132" y="57" font-size="12.5" fill="#474757">ordinary conditions</text>
+              <line x1="92" y1="74" x2="124" y2="74" stroke="#c1551f" stroke-width="2.2" stroke-dasharray="7 5"/>
+              <text x="132" y="79" font-size="12.5" fill="#474757">emergency period</text>
+            </g>
+            <!-- axis labels -->
+            <text x="297" y="300" text-anchor="middle" font-size="13" fill="#474757">City size, log scale</text>
+            <text x="44" y="156" text-anchor="middle" font-size="13" fill="#474757" transform="rotate(-90 44 156)">Activity, log scale</text>
+            <text x="524" y="326" text-anchor="end" font-size="11.5" fill="#777789">Japan &#183; Manila &#183; Phoenix</text>
+          </svg>
+          </div>
+          <div class="figure-hint">Scroll sideways to see the whole figure.</div>
+          <div class="figure-caption">
+            <strong>The level falls, the slope holds.</strong> Activity falls during the emergency while the slope that
+            relates activity to city size stays the same. Schematic, drawn to show the quantity being tested
+            rather than estimated values.
+          </div>
         </div>
       </div>
-      <div class="pillar">
-        <div class="pillar-icon"><svg><use href="#i-bolt"/></svg></div>
-        <div>
-          <div class="pillar-title">What Reshapes Travel</div>
-          <div class="pillar-desc">EV and AV adoption, spatial diffusion, rebound effects, and small area forecasting with MrP</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESEARCH THEMES -->
+<section id="themes" class="alt">
+  <div class="wrap">
+    <div class="section-label">Also</div>
+    <h2 class="section-title">What reshapes travel behavior</h2>
+    <p class="section-intro">
+      A representation of behavior is only useful if it responds to the things that actually change how
+      people travel. New technology is the strongest of those forces, so a second line of my work models
+      how technologies are adopted, how adoption spreads across space, and what it does to travel and
+      mobility. Safety and accessibility follow from the same models, read as outcomes rather than inputs.
+    </p>
+    <div class="themes-grid">
+
+      <div class="theme-card t-blue">
+        <div class="theme-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#2a6fb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="13" width="22" height="14" rx="3"/><path d="M27 17h4v6h-4"/><path d="M11 20h9"/><path d="M15.5 16.5v7"/>
+          </svg>
         </div>
+        <div class="theme-title">Electric vehicle adoption</div>
+        <div class="theme-desc">
+          Who buys an electric vehicle, and why. I designed a large stated preference survey across
+          Midwestern states. One study uses integrated choice and latent variable models to separate
+          attitudes from price and range. A second introduces two stage multilevel regression with
+          poststratification to transportation forecasting, so adoption can be estimated for small
+          areas down to the PUMA.
+        </div>
+        <div class="theme-methods">Stated preference &#183; ICLV &#183; two stage MrP with poststratification &#183; Stan</div>
       </div>
+
+      <div class="theme-card t-gold">
+        <div class="theme-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#b8822a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="20" cy="20" r="3.5"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="14.5" stroke-dasharray="3 4"/>
+          </svg>
+        </div>
+        <div class="theme-title">Spatial diffusion of new vehicles</div>
+        <div class="theme-desc">
+          Adoption is contagious and it is geographic. Using county level registration records for the
+          whole United States, I measure spatial dependence and social diffusion for electric, hybrid and
+          hydrogen vehicles, which tells us where the next wave of adoption is likely to land and where
+          charging investment will be needed first.
+        </div>
+        <div class="theme-methods">Spatial autoregressive models &#183; Moran's I &#183; ArcGIS Pro</div>
+      </div>
+
+      <div class="theme-card t-orange">
+        <div class="theme-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#c1551f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 5l12 5v10c0 7-5 12-12 15-7-3-12-8-12-15V10z"/><path d="M20 15v6"/><path d="M20 25.5v.5"/>
+          </svg>
+        </div>
+        <div class="theme-title">Behavior, risk and safety</div>
+        <div class="theme-desc">
+          Rule breaking is behavior too. I model speeding and seat belt violations against demographic,
+          weather and roadway conditions, and I build uncertainty aware network screening that ranks
+          locations for safety investment while being explicit about how confident the ranking is.
+        </div>
+        <div class="theme-methods">Count models &#183; multinomial logit &#183; hotspot analysis &#183; XGBoost and SHAP</div>
+      </div>
+
+      <div class="theme-card t-teal">
+        <div class="theme-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#15806b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7v24"/><path d="M8 13h24"/><path d="M12 13l-5 9h10z"/><path d="M28 13l-5 9h10z"/><path d="M14 31h12"/>
+          </svg>
+        </div>
+        <div class="theme-title">Accessibility and equity</div>
+        <div class="theme-desc">
+          The same choice models yield a welfare measure. I estimate Bayesian hierarchical logit models in
+          willingness to pay space and convert logsums into compensating variation, which reveals access
+          gaps across racial and income groups that average accessibility measures hide entirely.
+        </div>
+        <div class="theme-methods">Bayesian hierarchical models &#183; logsum compensating variation</div>
+      </div>
+
+      <div class="theme-card t-blue">
+        <div class="theme-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#2a6fb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><circle cx="28" cy="12" r="4"/><circle cx="12" cy="28" r="4"/><circle cx="28" cy="28" r="4"/>
+            <path d="M16 12h8M12 16v8M28 16v8M16 28h8M15 15l10 10"/>
+          </svg>
+        </div>
+        <div class="theme-title">Autonomous vehicles and rebound</div>
+        <div class="theme-desc">
+          Automation is sold as an efficiency gain, but the behavioral response can undo it. Work with my
+          advisor shows a rebound effect in autonomous vehicle adoption, where the travel induced by
+          cheaper and easier driving outweighs the per mile improvement by a wide margin.
+        </div>
+        <div class="theme-methods">Adoption modeling &#183; life cycle framing</div>
+      </div>
+
+      <div class="theme-card t-gold">
+        <div class="theme-icon">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#b8822a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 30V18l6-4 6 4v12"/><path d="M18 30V12l8-5 8 5v18"/><path d="M6 30h28"/><path d="M24 15v3M28 15v3M24 21v3M28 21v3"/>
+          </svg>
+        </div>
+        <div class="theme-title">Activity patterns and time use</div>
+        <div class="theme-desc">
+          Before a day can be modeled it has to be described. I cluster daily activity time series in
+          multiple stages to recover the recurring shapes of a day, and relate those shapes to who people
+          are, which gives the activity based side of travel demand a cleaner behavioral vocabulary.
+        </div>
+        <div class="theme-methods">Time series clustering &#183; hidden Markov and latent class models &#183; TimeUse+</div>
+      </div>
+
     </div>
   </div>
 </section>
 
 <!-- NEWS -->
 <section id="news">
-  <div class="section-label">Updates</div>
-  <h2 class="section-title">Latest News</h2>
-  <div class="news-list">
+  <div class="wrap">
+    <div class="section-label">Updates</div>
+    <h2 class="section-title">News</h2>
+    <div class="news-list">
 
-    <div class="news-item">
-      <div class="news-date">Nov 2026</div>
-      <div>
-        <span class="news-badge badge-pub">Publication</span>
-        <div class="news-text">Accepted for publication: <a href="https://arxiv.org/abs/2510.00469" target="_blank" rel="noopener">Mobility Behavior Evolution During an Emergency</a> in <em>Transportation Research Interdisciplinary Perspectives</em>, with W. Kontar and J. Hawkins.</div>
+      <div class="news-item">
+        <div class="news-date">Nov 2026</div>
+        <div>
+          <span class="news-badge badge-pub">Publication</span>
+          <div class="news-text">Accepted for publication: <a href="https://arxiv.org/abs/2510.00469" target="_blank" rel="noopener">Mobility Behavior Evolution During an Emergency</a> in <em>Transportation Research Interdisciplinary Perspectives</em>, with W. Kontar and J. Hawkins.</div>
+        </div>
       </div>
-    </div>
 
-    <div class="news-item">
-      <div class="news-date">Oct 2026</div>
-      <div>
-        <span class="news-badge badge-conf">Conference</span>
-        <div class="news-text">Three papers accepted for the <strong>TRB Annual Meeting 2027</strong> in Washington D.C.: quantum inspired modeling of driving behavior, uncertainty aware network screening, and pharmaceutical deserts in rural Nebraska.</div>
+      <div class="news-item">
+        <div class="news-date">Oct 2026</div>
+        <div>
+          <span class="news-badge badge-conf">Conference</span>
+          <div class="news-text">Three papers accepted for the <strong>TRB Annual Meeting 2027</strong> in Washington D.C.: quantum inspired modeling of driving behavior, uncertainty aware network screening, and pharmaceutical deserts in rural Nebraska.</div>
+        </div>
       </div>
-    </div>
 
-    <div class="news-item">
-      <div class="news-date">2026</div>
-      <div>
-        <span class="news-badge badge-pub">Publication</span>
-        <div class="news-text">In press: <a href="https://www.sciencedirect.com/science/article/abs/pii/S1755534526000035" target="_blank" rel="noopener">Potential for Electric Vehicle Adoption in Midwest US States</a> in the <em>Journal of Choice Modelling</em>, with R. Ghosh and J. Hawkins.</div>
+      <div class="news-item">
+        <div class="news-date">2026</div>
+        <div>
+          <span class="news-badge badge-pub">Publication</span>
+          <div class="news-text">In press: <a href="https://www.sciencedirect.com/science/article/abs/pii/S1755534526000035" target="_blank" rel="noopener">Potential for Electric Vehicle Adoption in Midwest US States</a> in the <em>Journal of Choice Modelling</em>, with R. Ghosh and J. Hawkins.</div>
+        </div>
       </div>
-    </div>
 
-    <div class="news-item">
-      <div class="news-date">Apr 2026</div>
-      <div>
-        <span class="news-badge badge-award">Award</span>
-        <div class="news-text">Received the <strong>MOV ITE Jan Kibbe Student Scholarship</strong>, the <strong>J.W. Hossack Engineering Fellowship</strong> and the <strong>Dean's Fellowship</strong>.</div>
+      <div class="news-item">
+        <div class="news-date">Apr 2026</div>
+        <div>
+          <span class="news-badge badge-award">Award</span>
+          <div class="news-text">Received the <strong>MOV ITE Jan Kibbe Student Scholarship</strong>, the <strong>J.W. Hossack Engineering Fellowship</strong> and the <strong>Dean's Fellowship</strong>.</div>
+        </div>
       </div>
-    </div>
 
-    <div class="news-item">
-      <div class="news-date">Mar 2026</div>
-      <div>
-        <span class="news-badge badge-pub">Publication</span>
-        <div class="news-text">Published: <a href="https://www.sciencedirect.com/science/article/pii/S0921344926000947" target="_blank" rel="noopener">One Mile Forward, Six Miles Back: A Rebound Effect in Autonomous Vehicle Adoption</a> in <em>Resources, Conservation and Recycling</em>, with W. Kontar, S. Ahn and A. Hicks.</div>
+      <div class="news-item">
+        <div class="news-date">Mar 2026</div>
+        <div>
+          <span class="news-badge badge-pub">Publication</span>
+          <div class="news-text">Published: <a href="https://www.sciencedirect.com/science/article/pii/S0921344926000947" target="_blank" rel="noopener">One Mile Forward, Six Miles Back: A Rebound Effect in Autonomous Vehicle Adoption</a> in <em>Resources, Conservation and Recycling</em>, with W. Kontar, S. Ahn and A. Hicks.</div>
+        </div>
       </div>
-    </div>
 
-    <div class="news-item">
-      <div class="news-date">Jan 2026</div>
-      <div>
-        <span class="news-badge badge-conf">Conference</span>
-        <div class="news-text">Presented two papers at the <strong>TRB Annual Meeting 2026</strong>: returners and explorers over long emergency periods, and multi-stage clustering of daily activity time series.</div>
+      <div class="news-item">
+        <div class="news-date">Jan 2026</div>
+        <div>
+          <span class="news-badge badge-conf">Conference</span>
+          <div class="news-text">Presented two papers at the <strong>TRB Annual Meeting 2026</strong>: returners and explorers over long emergency periods, and multi stage clustering of daily activity time series.</div>
+        </div>
       </div>
-    </div>
 
-    <div class="news-item">
-      <div class="news-date">2025</div>
-      <div>
-        <span class="news-badge badge-award">Award</span>
-        <div class="news-text">Received the <strong>Outstanding Graduate Research and Creative Activities Award</strong> and the <strong>Milton Mohr Graduate Fellowship</strong> at the University of Nebraska Lincoln.</div>
+      <div class="news-item">
+        <div class="news-date">2025</div>
+        <div>
+          <span class="news-badge badge-award">Award</span>
+          <div class="news-text">Received the <strong>Outstanding Graduate Research and Creative Activities Award</strong> and the <strong>Milton Mohr Graduate Fellowship</strong> at the University of Nebraska Lincoln.</div>
+        </div>
       </div>
-    </div>
 
+    </div>
   </div>
 </section>
 
 <!-- PUBLICATIONS -->
-<section id="publications">
-  <div class="section-label">Research Output</div>
-  <h2 class="section-title">Publications</h2>
+<section id="publications" class="alt">
+  <div class="wrap">
+    <div class="section-label">Research Output</div>
+    <h2 class="section-title">Publications</h2>
+    <p class="section-intro">
+      Eight published or in press, seven under review and one in preparation. An asterisk marks the corresponding author.
+      Code for several papers is on <a href="https://github.com/oarmantalab" target="_blank" rel="noopener">GitHub</a>.
+    </p>
 
-  <div class="pub-filters">
-    <button class="pub-filter active" onclick="filterPubs('all', this)">All</button>
-    <button class="pub-filter" onclick="filterPubs('published', this)">Published</button>
-    <button class="pub-filter" onclick="filterPubs('review', this)">Under Review</button>
-    <button class="pub-filter" onclick="filterPubs('prep', this)">In Preparation</button>
-  </div>
-  <div class="pub-note">An asterisk marks the corresponding author. Code is on <a href="https://github.com/oarmantalab" target="_blank" rel="noopener">GitHub</a>. For the full list see my <a href="files/CV_Armantalab.pdf">CV</a> or <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</div>
-
-  <div class="pub-list" id="pub-list">
-
-    <div class="pub-item" data-status="published">
-      <div class="pub-num">01</div>
-      <div>
-        <div class="pub-title"><a href="https://arxiv.org/abs/2510.00469" target="_blank" rel="noopener">Mobility Behavior Evolution During an Emergency</a></div>
-        <div class="pub-authors"><strong>Armantalab, O.</strong>, Kontar, W., Hawkins, J.</div>
-        <div class="pub-venue">Transportation Research Interdisciplinary Perspectives, 2026 <span class="pub-status status-press">In press</span></div>
-        <div class="pub-links"><a class="pub-link" href="https://arxiv.org/abs/2510.00469" target="_blank" rel="noopener">Preprint</a><a class="pub-link" href="https://github.com/oarmantalab/Mobility-Behavior-Evolution-During-an-Emergency" target="_blank" rel="noopener">Code</a></div>
-      </div>
-    </div>
-    <div class="pub-item" data-status="published">
-      <div class="pub-num">02</div>
-      <div>
-        <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S1755534526000035" target="_blank" rel="noopener">Potential for Electric Vehicle Adoption in Midwest US States: A Stated Preference and Multi-Level Regression with Poststratification Study</a></div>
-        <div class="pub-authors"><strong>Armantalab, O.*</strong>, Ghosh, R., Hawkins, J.</div>
-        <div class="pub-venue">Journal of Choice Modelling, 2026 <span class="pub-status status-press">In press</span></div>
-        <div class="pub-links"><a class="pub-link" href="https://www.sciencedirect.com/science/article/abs/pii/S1755534526000035" target="_blank" rel="noopener">Journal</a><a class="pub-link" href="https://github.com/oarmantalab/ev-adoption-midwest-two-stage-mrp" target="_blank" rel="noopener">Code</a></div>
-      </div>
-    </div>
-    <div class="pub-item" data-status="published">
-      <div class="pub-num">03</div>
-      <div>
-        <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S0921344926000947" target="_blank" rel="noopener">One Mile Forward, Six Miles Back: A Rebound Effect in Autonomous Vehicle Adoption</a></div>
-        <div class="pub-authors">Kontar, W., <strong>Armantalab, O.</strong>, Ahn, S., Hicks, A.</div>
-        <div class="pub-venue">Resources, Conservation and Recycling, 2026</div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="published">
-      <div class="pub-num">04</div>
-      <div>
-        <div class="pub-title"><a href="https://doi.org/10.1016/j.tranpol.2025.103877" target="_blank" rel="noopener">Who is More Likely to Buy an EV? A Descriptive and Integrated Choice Model Analysis in the US Midwest</a></div>
-        <div class="pub-authors"><strong>Armantalab, O.*</strong>, Afzal, H., Hawkins, J.</div>
-        <div class="pub-venue">Transport Policy, 2025, 103877</div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="published">
-      <div class="pub-num">05</div>
-      <div>
-        <div class="pub-title"><a href="https://doi.org/10.1016/j.tbs.2025.101073" target="_blank" rel="noopener">Transportation Access Equity Analysis in Two US Cities Using Bayesian Inference-Based Logsum Compensating Variation Metrics</a></div>
-        <div class="pub-authors"><strong>Armantalab, O.*</strong>, Hawkins, J., Hasnine, M.S.</div>
-        <div class="pub-venue">Travel Behaviour and Society, 2025, 41, 101073</div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="published">
-      <div class="pub-num">06</div>
-      <div>
-        <div class="pub-title"><a href="https://doi.org/10.1177/03611981251347621" target="_blank" rel="noopener">Mapping Vehicle Diffusion Dynamics in the United States</a></div>
-        <div class="pub-authors">Afzal, H., <strong>Armantalab, O.</strong>, Hawkins, J.*</div>
-        <div class="pub-venue">Transportation Research Record, 2025</div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="published">
-      <div class="pub-num">07</div>
-      <div>
-        <div class="pub-title"><a href="https://doi.org/10.1061/JTEPBS.TEENG-9453" target="_blank" rel="noopener">Investigating the Factors Affecting Traffic Violations: A Study of Demographic and Environmental Influences</a></div>
-        <div class="pub-authors"><strong>Armantalab, O.</strong>, Mesbah, M.*, Bourbour, S., Ghahroodi, Z.R.</div>
-        <div class="pub-venue">Journal of Transportation Engineering, Part A: Systems, 2025</div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="published">
-      <div class="pub-num">08</div>
-      <div>
-        <div class="pub-title"><a href="https://trid.trb.org/View/1909539" target="_blank" rel="noopener">Why Drivers May Not Buckle Up? An Investigation on Factors That Affect Seat Belt Violations</a></div>
-        <div class="pub-authors"><strong>Armantalab, O.</strong>, Mesbah, M.*, Bourbour, S., Ghahroodi, Z.R.</div>
-        <div class="pub-venue">TRB Annual Meeting, 2022, TRBAM-22-02752</div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="review">
-      <div class="pub-num">09</div>
-      <div>
-        <div class="pub-title">A Quantum-Inspired Representation of Dynamic Travel Behavior</div>
-        <div class="pub-authors"><strong>Armantalab, O.</strong>, Elayan, M., Zhao, L., Huynh, N., Kontar, W.</div>
-        <div class="pub-venue">Transportation Research Part C <span class="pub-status status-review">Under review</span></div>
-        <div class="pub-links"><a class="pub-link" href="https://github.com/oarmantalab/A-Quantum-Inspired-Representation-of-Dynamic-Travel-Behavior" target="_blank" rel="noopener">Code</a></div>
-      </div>
-    </div>
-    <div class="pub-item" data-status="prep">
-      <div class="pub-num">10</div>
-      <div>
-        <div class="pub-title">Urban Population Scaling Laws Under Emergency Conditions</div>
-        <div class="pub-authors"><strong>Armantalab, O.</strong>, Kontar, W., Hawkins, J.</div>
-        <div class="pub-venue"> <span class="pub-status status-prep">In preparation</span></div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="review">
-      <div class="pub-num">11</div>
-      <div>
-        <div class="pub-title">Quantum-Inspired Modeling of Driving Behavior</div>
-        <div class="pub-authors">Elayan, M., <strong>Armantalab, O.</strong>, Kontar, W.</div>
-        <div class="pub-venue"> <span class="pub-status status-review">Under review</span></div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="review">
-      <div class="pub-num">12</div>
-      <div>
-        <div class="pub-title">Multi-Stage Clustering of Daily Activity Time Series: Patterns and Socio-Demographic Insights</div>
-        <div class="pub-authors"><strong>Armantalab, O.</strong>, Elayan, M., Hawkins, J.</div>
-        <div class="pub-venue"> <span class="pub-status status-review">Under review</span></div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="review">
-      <div class="pub-num">13</div>
-      <div>
-        <div class="pub-title"><a href="https://ssrn.com/abstract=5210957" target="_blank" rel="noopener">Goal Pursuit and Its Application to Transportation</a></div>
-        <div class="pub-authors">Hawkins, J., <strong>Armantalab, O.</strong></div>
-        <div class="pub-venue"> <span class="pub-status status-review">Under review</span></div>
-        <div class="pub-links"><a class="pub-link" href="https://ssrn.com/abstract=5210957" target="_blank" rel="noopener">Preprint</a></div>
-      </div>
-    </div>
-    <div class="pub-item" data-status="review">
-      <div class="pub-num">14</div>
-      <div>
-        <div class="pub-title">Uncertainty-Aware Network Screening for Road Safety Prioritization</div>
-        <div class="pub-authors"><strong>Armantalab, O.</strong>, Brown, W., Zhao, L., Kontar, W.</div>
-        <div class="pub-venue"> <span class="pub-status status-review">Under review</span></div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="review">
-      <div class="pub-num">15</div>
-      <div>
-        <div class="pub-title">Where Pharmaceutical Deserts Are and How to Serve Them: A Geospatial Index and Autonomous Routing Study in Rural Nebraska</div>
-        <div class="pub-authors">Gabrys, G., Elayan, M., <strong>Armantalab, O.</strong>, Cochran, G.L., Kontar, W.</div>
-        <div class="pub-venue"> <span class="pub-status status-review">Under review</span></div>
-        
-      </div>
-    </div>
-    <div class="pub-item" data-status="review">
-      <div class="pub-num">16</div>
-      <div>
-        <div class="pub-title">Who Engages in Unsafe Driving More Often? Examining Frequency of Speeding and Seatbelt Violations</div>
-        <div class="pub-authors"><strong>Armantalab, O.</strong>, Mesbah, M., Bourbour, S., Ghahroodi, Z.R.</div>
-        <div class="pub-venue"> <span class="pub-status status-review">Under review</span></div>
-        
-      </div>
+    <div class="pub-filters">
+      <button class="pub-filter active" data-filter="all">All</button>
+      <button class="pub-filter" data-filter="published">Published and in press</button>
+      <button class="pub-filter" data-filter="review">Under review and in preparation</button>
     </div>
 
-  </div>
+    <div class="pub-list" id="pub-list">
 
-  <div class="sub-head">Conference presentations</div>
-  <div>
-    <div class="talks-year"><div class="talks-y">2027</div><div><div class="talk">Quantum-Inspired Modeling of Driving Behavior<i>TRB Annual Meeting, Washington D.C., January 2027</i></div><div class="talk">Uncertainty-Aware Network Screening for Road Safety Prioritization<i>TRB Annual Meeting, Washington D.C., January 2027</i></div><div class="talk">Where Pharmaceutical Deserts Are and How to Serve Them<i>TRB Annual Meeting, Washington D.C., January 2027</i></div></div></div>
-    <div class="talks-year"><div class="talks-y">2026</div><div><div class="talk">Mobility Behavior in Crisis: Returners and Explorers Over Long Emergency Periods<i>TRB Annual Meeting, Washington D.C., January 2026</i></div><div class="talk">Multi-Stage Clustering of Daily Activity Time Series<i>TRB Annual Meeting, Washington D.C., January 2026</i></div></div></div>
-    <div class="talks-year"><div class="talks-y">2025</div><div><div class="talk">Transportation Access Equity Analysis in Two US Cities<i>TRB Annual Meeting, January 2025, and Annual COE Graduate Symposium, University of Nebraska Lincoln</i></div><div class="talk">Exploring EV Adoption in Various Contexts: A Descriptive and Integrated Choice Model Analysis in the US Midwest<i>TRB Annual Meeting, Washington D.C., January 2025</i></div><div class="talk">Goal Pursuit and Its Application to Transportation<i>TRB Annual Meeting, Washington D.C., January 2025</i></div><div class="talk">Mapping Vehicle Diffusion Dynamics in the United States<i>TRB Annual Meeting, Washington D.C., January 2025</i></div></div></div>
-    <div class="talks-year"><div class="talks-y">2024</div><div><div class="talk">Potential for Electric Vehicle Adoption in Midwest US States<i>TRB Annual Meeting, January 2024, 17th International Conference on Travel Behavior Research, Vienna, and Annual COE Graduate Symposium, University of Nebraska Lincoln</i></div><div class="talk">Exploring EV Adoption in Various Contexts<i>North American Regional Science Council, 2024</i></div></div></div>
-    <div class="talks-year"><div class="talks-y">2022</div><div><div class="talk">Why Drivers May Not Buckle Up? An Investigation on Factors That Affect Seat Belt Violations<i>TRB Annual Meeting, Washington D.C., January 2022</i></div></div></div>
+      <div class="pub-item" data-status="published">
+        <div class="pub-num">01</div>
+        <div>
+          <div class="pub-title"><a href="https://arxiv.org/abs/2510.00469" target="_blank" rel="noopener">Mobility Behavior Evolution During an Emergency</a></div>
+          <div class="pub-authors"><strong>Armantalab, O.</strong>, Kontar, W., Hawkins, J.</div>
+          <div class="pub-venue">Transportation Research Interdisciplinary Perspectives, 2026 <span class="pub-status status-press">In press</span></div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://arxiv.org/abs/2510.00469" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> Preprint</a>
+            <a class="pub-link" href="https://github.com/oarmantalab/Mobility-Behavior-Evolution-During-an-Emergency" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="published">
+        <div class="pub-num">02</div>
+        <div>
+          <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S1755534526000035" target="_blank" rel="noopener">Potential for Electric Vehicle Adoption in Midwest US States: A Stated Preference and Multi-Level Regression with Poststratification Study</a></div>
+          <div class="pub-authors"><strong>Armantalab, O.*</strong>, Ghosh, R., Hawkins, J.</div>
+          <div class="pub-venue">Journal of Choice Modelling, 2026 <span class="pub-status status-press">In press</span></div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://www.sciencedirect.com/science/article/abs/pii/S1755534526000035" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> Journal</a>
+            <a class="pub-link" href="https://github.com/oarmantalab/ev-adoption-midwest-two-stage-mrp" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="published">
+        <div class="pub-num">03</div>
+        <div>
+          <div class="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S0921344926000947" target="_blank" rel="noopener">One Mile Forward, Six Miles Back: A Rebound Effect in Autonomous Vehicle Adoption</a></div>
+          <div class="pub-authors">Kontar, W., <strong>Armantalab, O.</strong>, Ahn, S., Hicks, A.</div>
+          <div class="pub-venue">Resources, Conservation and Recycling, 2026</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://www.sciencedirect.com/science/article/pii/S0921344926000947" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> Journal</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="published">
+        <div class="pub-num">04</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.tranpol.2025.103877" target="_blank" rel="noopener">Who is More Likely to Buy an EV? A Descriptive and Integrated Choice Model Analysis in the US Midwest</a></div>
+          <div class="pub-authors"><strong>Armantalab, O.*</strong>, Afzal, H., Hawkins, J.</div>
+          <div class="pub-venue">Transport Policy, 2025, 103877</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://doi.org/10.1016/j.tranpol.2025.103877" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> DOI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="published">
+        <div class="pub-num">05</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1016/j.tbs.2025.101073" target="_blank" rel="noopener">Transportation Access Equity Analysis in Two US Cities Using Bayesian Inference-Based Logsum Compensating Variation Metrics</a></div>
+          <div class="pub-authors"><strong>Armantalab, O.*</strong>, Hawkins, J., Hasnine, M.S.</div>
+          <div class="pub-venue">Travel Behaviour and Society, 2025, 41, 101073</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://doi.org/10.1016/j.tbs.2025.101073" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> DOI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="published">
+        <div class="pub-num">06</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1177/03611981251347621" target="_blank" rel="noopener">Mapping Vehicle Diffusion Dynamics in the United States</a></div>
+          <div class="pub-authors">Afzal, H., <strong>Armantalab, O.</strong>, Hawkins, J.*</div>
+          <div class="pub-venue">Transportation Research Record, 2025</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://doi.org/10.1177/03611981251347621" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> DOI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="published">
+        <div class="pub-num">07</div>
+        <div>
+          <div class="pub-title"><a href="https://doi.org/10.1061/JTEPBS.TEENG-9453" target="_blank" rel="noopener">Investigating the Factors Affecting Traffic Violations: A Study of Demographic and Environmental Influences</a></div>
+          <div class="pub-authors"><strong>Armantalab, O.</strong>, Mesbah, M.*, Bourbour, S., Ghahroodi, Z.R.</div>
+          <div class="pub-venue">Journal of Transportation Engineering, Part A: Systems, 2025</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://doi.org/10.1061/JTEPBS.TEENG-9453" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> DOI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="published">
+        <div class="pub-num">08</div>
+        <div>
+          <div class="pub-title"><a href="https://trid.trb.org/View/1909539" target="_blank" rel="noopener">Why Drivers May Not Buckle Up? An Investigation on Factors That Affect Seat Belt Violations</a></div>
+          <div class="pub-authors"><strong>Armantalab, O.</strong>, Mesbah, M.*, Bourbour, S., Ghahroodi, Z.R.</div>
+          <div class="pub-venue">TRB Annual Meeting, 2022, TRBAM-22-02752</div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://trid.trb.org/View/1909539" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> TRID</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="review">
+        <div class="pub-num">09</div>
+        <div>
+          <div class="pub-title">A Quantum-Inspired Representation of Dynamic Travel Behavior</div>
+          <div class="pub-authors"><strong>Armantalab, O.</strong>, Elayan, M., Zhao, L., Huynh, N., Kontar, W.</div>
+          <div class="pub-venue">Transportation Research Part C <span class="pub-status status-review">Under review</span></div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://github.com/oarmantalab/A-Quantum-Inspired-Representation-of-Dynamic-Travel-Behavior" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg> Code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="review">
+        <div class="pub-num">10</div>
+        <div>
+          <div class="pub-title">Urban Population Scaling Laws Under Emergency Conditions</div>
+          <div class="pub-authors"><strong>Armantalab, O.</strong>, Kontar, W., Hawkins, J.</div>
+          <div class="pub-venue"><span class="pub-status status-prep" style="margin-left:0">In preparation</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="review">
+        <div class="pub-num">11</div>
+        <div>
+          <div class="pub-title">Quantum-Inspired Modeling of Driving Behavior</div>
+          <div class="pub-authors">Elayan, M., <strong>Armantalab, O.</strong>, Kontar, W.</div>
+          <div class="pub-venue"><span class="pub-status status-review" style="margin-left:0">Under review</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="review">
+        <div class="pub-num">12</div>
+        <div>
+          <div class="pub-title">Multi-Stage Clustering of Daily Activity Time Series: Patterns and Socio-Demographic Insights</div>
+          <div class="pub-authors"><strong>Armantalab, O.</strong>, Elayan, M., Hawkins, J.</div>
+          <div class="pub-venue"><span class="pub-status status-review" style="margin-left:0">Under review</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="review">
+        <div class="pub-num">13</div>
+        <div>
+          <div class="pub-title"><a href="https://ssrn.com/abstract=5210957" target="_blank" rel="noopener">Goal Pursuit and Its Application to Transportation</a></div>
+          <div class="pub-authors">Hawkins, J., <strong>Armantalab, O.</strong></div>
+          <div class="pub-venue"><span class="pub-status status-review" style="margin-left:0">Under review</span></div>
+          <div class="pub-links">
+            <a class="pub-link" href="https://ssrn.com/abstract=5210957" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg> Preprint</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="review">
+        <div class="pub-num">14</div>
+        <div>
+          <div class="pub-title">Uncertainty-Aware Network Screening for Road Safety Prioritization</div>
+          <div class="pub-authors"><strong>Armantalab, O.</strong>, Brown, W., Zhao, L., Kontar, W.</div>
+          <div class="pub-venue"><span class="pub-status status-review" style="margin-left:0">Under review</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="review">
+        <div class="pub-num">15</div>
+        <div>
+          <div class="pub-title">Where Pharmaceutical Deserts Are and How to Serve Them: A Geospatial Index and Autonomous Routing Study in Rural Nebraska</div>
+          <div class="pub-authors">Gabrys, G., Elayan, M., <strong>Armantalab, O.</strong>, Cochran, G.L., Kontar, W.</div>
+          <div class="pub-venue"><span class="pub-status status-review" style="margin-left:0">Under review</span></div>
+        </div>
+      </div>
+
+      <div class="pub-item" data-status="review">
+        <div class="pub-num">16</div>
+        <div>
+          <div class="pub-title">Who Engages in Unsafe Driving More Often? Examining Frequency of Speeding and Seatbelt Violations</div>
+          <div class="pub-authors"><strong>Armantalab, O.</strong>, Mesbah, M., Bourbour, S., Ghahroodi, Z.R.</div>
+          <div class="pub-venue"><span class="pub-status status-review" style="margin-left:0">Under review</span></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="pub-note">For the complete and current list, see my <a href="files/CV_Armantalab.pdf">CV</a> or <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</div>
   </div>
 </section>
 
-<!-- RESEARCH -->
-<section id="projects">
-  <div class="section-label">Selected Work</div>
-  <h2 class="section-title">Research</h2>
-  <p class="section-intro">
-    One representation of travel behavior, read at three scales, followed by the forces that reshape it:
-    technology adoption, accessibility, safety and the structure of a day.
-  </p>
-  <div class="projects-grid">
-
-    <div class="project-card teal">
-      <div class="project-scale">Individual scale</div>
-      <div class="project-tag-row"><span class="project-tag tag-teal">Quantum-Inspired</span><span class="project-tag tag-gray">TimeUse+</span></div>
-      <div class="project-title">A Quantum-Inspired Representation of Dynamic Travel Behavior</div>
-      <div class="project-desc">A traveler is written as a state that carries several competing tendencies at once, is activated by the context of the moment, and is revised as each day is observed. Estimated on daily travel and time use data from Switzerland, it captures within-person change that fixed preference models cannot express.</div>
-      <div class="project-methods">Density matrices · Born rule · random Fourier features</div>
-    </div>
-    <div class="project-card navy">
-      <div class="project-scale">Group scale</div>
-      <div class="project-tag-row"><span class="project-tag tag-navy">Human Mobility</span><span class="project-tag tag-gray">YJMob100K</span></div>
-      <div class="project-title">Mobility Behavior During Extended Emergencies</div>
-      <div class="project-desc">Follows anonymized mobility traces across a long emergency to ask whether behavior changes back. Travelers split into returners and explorers, and that split itself shifts and only partly recovers, so a city can look recovered in aggregate while the balance of behavior inside it has changed.</div>
-      <div class="project-methods">Returners and explorers · radius of gyration</div>
-    </div>
-    <div class="project-card gold">
-      <div class="project-scale">City scale</div>
-      <div class="project-tag-row"><span class="project-tag tag-gold">Scaling Laws</span><span class="project-tag tag-gray">Japan · Manila · Phoenix</span></div>
-      <div class="project-title">Urban Scaling Laws Under Disruption</div>
-      <div class="project-desc">Tests whether the exponent that relates activity to city size survives an emergency or holds only in ordinary conditions. The exponent becomes a resilience measure that can be compared across cities and events, rather than one recovery curve per place.</div>
-      <div class="project-methods">Scaling exponents · detrended fluctuation analysis</div>
-    </div>
-    <div class="project-card teal">
-      <div class="project-scale">Technology adoption</div>
-      <div class="project-tag-row"><span class="project-tag tag-teal">ICLV · MrP</span><span class="project-tag tag-gray">Midwest US</span></div>
-      <div class="project-title">Electric Vehicle Adoption in the Midwest</div>
-      <div class="project-desc">Designed a large stated preference survey across Midwestern states. One study uses integrated choice and latent variable models to separate attitudes from price and range. A second introduces two stage multilevel regression with poststratification to transportation forecasting, estimating adoption down to the PUMA.</div>
-      <div class="project-methods">Stated preference · ICLV · two stage MrP · Stan</div>
-    </div>
-    <div class="project-card gold">
-      <div class="project-scale">Technology adoption</div>
-      <div class="project-tag-row"><span class="project-tag tag-gold">Spatial Diffusion</span><span class="project-tag tag-gray">2012 to 2021</span></div>
-      <div class="project-title">Vehicle Fleet Diffusion Dynamics</div>
-      <div class="project-desc">Analyzed nationwide county level vehicle registration data to quantify spatial and social diffusion of electric, hybrid and hydrogen vehicles, which shows where the next wave of adoption is likely to land.</div>
-      <div class="project-methods">Moran's I · spatial autoregressive models</div>
-    </div>
-    <div class="project-card navy">
-      <div class="project-scale">Technology adoption</div>
-      <div class="project-tag-row"><span class="project-tag tag-navy">Autonomous Vehicles</span><span class="project-tag tag-gray">Rebound Effect</span></div>
-      <div class="project-title">One Mile Forward, Six Miles Back</div>
-      <div class="project-desc">Automation is sold as an efficiency gain, but the behavioral response can undo it. Work with my advisor shows that travel induced by cheaper and easier driving can outweigh the per mile improvement of autonomous vehicles.</div>
-      <div class="project-methods">Adoption modeling · life cycle framing</div>
-    </div>
-    <div class="project-card gold">
-      <div class="project-scale">Accessibility and equity</div>
-      <div class="project-tag-row"><span class="project-tag tag-gold">Equity</span><span class="project-tag tag-gray">Bayesian</span></div>
-      <div class="project-title">Transportation Access Equity</div>
-      <div class="project-desc">Developed a Bayesian hierarchical logit model in willingness to pay space to quantify compensating variation across racial and income groups in San Francisco and Minneapolis-St. Paul, revealing disparities that average accessibility measures hide.</div>
-      <div class="project-methods">Logsum compensating variation</div>
-    </div>
-    <div class="project-card navy">
-      <div class="project-scale">Behavior and safety</div>
-      <div class="project-tag-row"><span class="project-tag tag-navy">Traffic Safety</span><span class="project-tag tag-gray">5M+ Records</span></div>
-      <div class="project-title">Violations, Risk and Network Screening</div>
-      <div class="project-desc">Merged more than five million violation records with weather, sociodemographic and roadway data to model speeding and seat belt behavior, and built uncertainty aware network screening that ranks locations for safety investment while stating how confident the ranking is.</div>
-      <div class="project-methods">Multinomial logit · count models · hotspot analysis</div>
-    </div>
-    <div class="project-card teal">
-      <div class="project-scale">Activity patterns</div>
-      <div class="project-tag-row"><span class="project-tag tag-teal">Time Use</span><span class="project-tag tag-gray">Clustering</span></div>
-      <div class="project-title">Multi-Stage Clustering of Daily Activity</div>
-      <div class="project-desc">Clusters daily activity time series in multiple stages to recover the recurring shapes of a day, and relates those shapes to who people are, giving the activity based side of travel demand a cleaner behavioral vocabulary.</div>
-      <div class="project-methods">Time series clustering · TimeUse+</div>
+<!-- TALKS -->
+<section id="talks">
+  <div class="wrap">
+    <div class="section-label">Dissemination</div>
+    <h2 class="section-title">Conference presentations</h2>
+    <div>
+      <div class="talks-year">
+        <div class="talks-y">2027</div>
+        <div class="talks-items">
+          <div class="talk"><b>Quantum-Inspired Modeling of Driving Behavior</b><i>TRB Annual Meeting, Washington D.C., January 2027</i></div>
+          <div class="talk"><b>Uncertainty-Aware Network Screening for Road Safety Prioritization</b><i>TRB Annual Meeting, Washington D.C., January 2027</i></div>
+          <div class="talk"><b>Where Pharmaceutical Deserts Are and How to Serve Them</b><i>TRB Annual Meeting, Washington D.C., January 2027</i></div>
+        </div>
+      </div>
+      <div class="talks-year">
+        <div class="talks-y">2026</div>
+        <div class="talks-items">
+          <div class="talk"><b>Mobility Behavior in Crisis: Returners and Explorers Over Long Emergency Periods</b><i>TRB Annual Meeting, Washington D.C., January 2026</i></div>
+          <div class="talk"><b>Multi-Stage Clustering of Daily Activity Time Series</b><i>TRB Annual Meeting, Washington D.C., January 2026</i></div>
+        </div>
+      </div>
+      <div class="talks-year">
+        <div class="talks-y">2025</div>
+        <div class="talks-items">
+          <div class="talk"><b>Transportation Access Equity Analysis in Two US Cities</b><i>TRB Annual Meeting, Washington D.C., January 2025, and Annual COE Graduate Symposium, University of Nebraska Lincoln</i></div>
+          <div class="talk"><b>Exploring EV Adoption in Various Contexts: A Descriptive and Integrated Choice Model Analysis in the US Midwest</b><i>TRB Annual Meeting, Washington D.C., January 2025</i></div>
+          <div class="talk"><b>Goal Pursuit and Its Application to Transportation</b><i>TRB Annual Meeting, Washington D.C., January 2025</i></div>
+          <div class="talk"><b>Mapping Vehicle Diffusion Dynamics in the United States</b><i>TRB Annual Meeting, Washington D.C., January 2025</i></div>
+        </div>
+      </div>
+      <div class="talks-year">
+        <div class="talks-y">2024</div>
+        <div class="talks-items">
+          <div class="talk"><b>Potential for Electric Vehicle Adoption in Midwest US States</b><i>TRB Annual Meeting, Washington D.C., January 2024, 17th International Conference on Travel Behavior Research, Vienna, and Annual COE Graduate Symposium, University of Nebraska Lincoln</i></div>
+          <div class="talk"><b>Exploring EV Adoption in Various Contexts</b><i>North American Regional Science Council, 2024</i></div>
+        </div>
+      </div>
+      <div class="talks-year">
+        <div class="talks-y">2022</div>
+        <div class="talks-items">
+          <div class="talk"><b>Why Drivers May Not Buckle Up? An Investigation on Factors That Affect Seat Belt Violations</b><i>TRB Annual Meeting, Washington D.C., January 2022</i></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- TEACHING -->
-<section id="teaching">
-  <div class="section-label">Education &amp; Mentorship</div>
-  <h2 class="section-title">Teaching</h2>
-  <div class="teaching-list">
-    <div class="teaching-item">
-      <div>
-        <div class="teaching-course">CIVE 461 and 861, Urban Transportation Planning</div>
-        <div class="teaching-role">Sole instructor · 32 students across doctoral, master's and undergraduate levels · designed and delivered all lectures, assignments and exams · University of Nebraska Lincoln</div>
+<section id="teaching" class="alt">
+  <div class="wrap">
+    <div class="section-label">Education and Mentorship</div>
+    <h2 class="section-title">Teaching</h2>
+    <p class="section-intro">
+      I have taught Urban Transportation Planning as sole instructor and served as teaching assistant
+      across the transportation sequence at Nebraska, for classes that mix undergraduate, master's and
+      doctoral students.
+    </p>
+    <div class="teaching-list">
+      <div class="teaching-item">
+        <div>
+          <div class="teaching-course">CIVE 461 and 861, Urban Transportation Planning</div>
+          <div class="teaching-role">Sole instructor &#183; 32 students across doctoral, master's and undergraduate levels &#183; designed and delivered all lectures, assignments and exams</div>
+        </div>
+        <div class="teaching-year">Spring 2024</div>
       </div>
-      <div class="teaching-year">Spring 2024</div>
-    </div>
-    <div class="teaching-item">
-      <div>
-        <div class="teaching-course">CIVE 361, Principles of Transportation Engineering</div>
-        <div class="teaching-role">Teaching assistant · University of Nebraska Lincoln</div>
+      <div class="teaching-item">
+        <div>
+          <div class="teaching-course">CIVE 361, Principles of Transportation Engineering</div>
+          <div class="teaching-role">Teaching assistant</div>
+        </div>
+        <div class="teaching-year">2026</div>
       </div>
-      <div class="teaching-year">2026</div>
-    </div>
-    <div class="teaching-item">
-      <div>
-        <div class="teaching-course">CIVE 361, Principles of Transportation Engineering</div>
-        <div class="teaching-role">Teaching assistant · taught a session on transportation data analysis and fundamental diagrams</div>
+      <div class="teaching-item">
+        <div>
+          <div class="teaching-course">CIVE 361, Principles of Transportation Engineering</div>
+          <div class="teaching-role">Teaching assistant &#183; taught a session on transportation data analysis and fundamental diagrams</div>
+        </div>
+        <div class="teaching-year">2025</div>
       </div>
-      <div class="teaching-year">2025</div>
-    </div>
-    <div class="teaching-item">
-      <div>
-        <div class="teaching-course">CIVE 361, Highway Engineering</div>
-        <div class="teaching-role">Teaching assistant · University of Nebraska Lincoln</div>
+      <div class="teaching-item">
+        <div>
+          <div class="teaching-course">CIVE 361, Highway Engineering</div>
+          <div class="teaching-role">Teaching assistant</div>
+        </div>
+        <div class="teaching-year">2024</div>
       </div>
-      <div class="teaching-year">2024</div>
-    </div>
-    <div class="teaching-item">
-      <div>
-        <div class="teaching-course">CIVE 461 and 861, Urban Transportation Planning</div>
-        <div class="teaching-role">Teaching assistant · University of Nebraska Lincoln</div>
+      <div class="teaching-item">
+        <div>
+          <div class="teaching-course">CIVE 461 and 861, Urban Transportation Planning</div>
+          <div class="teaching-role">Teaching assistant</div>
+        </div>
+        <div class="teaching-year">2023</div>
       </div>
-      <div class="teaching-year">2023</div>
-    </div>
-    <div class="teaching-item">
-      <div>
-        <div class="teaching-course">New Graduate Student Orientation</div>
-        <div class="teaching-role">Panelist · Department of Civil and Environmental Engineering</div>
+      <div class="teaching-item">
+        <div>
+          <div class="teaching-course">New Graduate Student Orientation</div>
+          <div class="teaching-role">Panelist &#183; Department of Civil and Environmental Engineering</div>
+        </div>
+        <div class="teaching-year">2024</div>
       </div>
-      <div class="teaching-year">2024</div>
     </div>
   </div>
 </section>
 
-<!-- AWARDS -->
+<!-- AWARDS AND SERVICE -->
 <section id="awards">
-  <div class="section-label">Recognition</div>
-  <h2 class="section-title">Honors &amp; Awards</h2>
-  <div class="awards-grid">
-    <div class="award-card">
-      <div class="award-year">2026</div>
+  <div class="wrap">
+    <div class="section-label">Recognition and Service</div>
+    <h2 class="section-title">Awards and service</h2>
+    <div class="two-col">
       <div>
-        <div class="award-name">MOV ITE Jan Kibbe Student Scholarship</div>
-        <div class="award-org">Institute of Transportation Engineers</div>
+        <div class="sub-head" style="margin-top:0">Honors and awards</div>
+        <div class="award-row"><div class="award-year">2026</div><div><div class="award-name">MOV ITE Jan Kibbe Student Scholarship</div><div class="award-org">Institute of Transportation Engineers</div></div></div>
+        <div class="award-row"><div class="award-year">2026</div><div><div class="award-name">J.W. Hossack Engineering Fellowship</div><div class="award-org">University of Nebraska Lincoln</div></div></div>
+        <div class="award-row"><div class="award-year">2026</div><div><div class="award-name">Dean's Fellowship</div><div class="award-org">University of Nebraska Lincoln</div></div></div>
+        <div class="award-row"><div class="award-year">2025</div><div><div class="award-name">Outstanding Graduate Research and Creative Activities Award</div><div class="award-org">College of Engineering, University of Nebraska Lincoln</div></div></div>
+        <div class="award-row"><div class="award-year">2025</div><div><div class="award-name">Milton Mohr Graduate Fellowship</div><div class="award-org">For outstanding academic performance</div></div></div>
+        <div class="award-row"><div class="award-year">2024 to 2026</div><div><div class="award-name">Patrick T. McCoy Fund for Engineering Excellence</div><div class="award-org">Awarded three times</div></div></div>
+        <div class="award-row"><div class="award-year">2024 to 2026</div><div><div class="award-name">NTC and MATC Travel Scholarship</div><div class="award-org">Awarded three times</div></div></div>
+        <div class="award-row"><div class="award-year">2024 and 2025</div><div><div class="award-name">Graduate Student Travel Award</div><div class="award-org">University of Nebraska Lincoln</div></div></div>
+        <div class="award-row"><div class="award-year">2023 and 2024</div><div><div class="award-name">College of Engineering Professional Development Fellowship</div><div class="award-org">Awarded twice</div></div></div>
       </div>
-    </div>
-    <div class="award-card">
-      <div class="award-year">2026</div>
       <div>
-        <div class="award-name">J.W. Hossack Engineering Fellowship</div>
-        <div class="award-org">University of Nebraska Lincoln</div>
+        <div class="service-block">
+          <div class="sub-head" style="margin-top:0">Peer review</div>
+          <ul class="service-list">
+            <li>Transportation Research Part A, Policy and Practice</li>
+            <li>Transportation Research Part D, Transport and Environment</li>
+            <li>Transportation Research Part F, Traffic Psychology and Behaviour</li>
+            <li>Transportation Research Board Annual Meeting</li>
+            <li>Bridging Transportation Researchers Conference</li>
+          </ul>
+        </div>
+        <div class="service-block">
+          <div class="sub-head">Departmental and university service</div>
+          <ul class="service-list">
+            <li>President, ITE Student Chapter, University of Nebraska Lincoln, 2022 to 2024</li>
+            <li>Student Advisory Board Member, Prairie, the College of Engineering AI initiative, 2026</li>
+            <li>Technical coordinator, Bridging Transportation Researchers online conference</li>
+          </ul>
+        </div>
+        <div class="service-block">
+          <div class="sub-head">Technical skills</div>
+          <ul class="service-list">
+            <li>Python, R, SAS, Stan, SQL, PyTorch, Git, high performance computing</li>
+            <li>GPS trace and trajectory analysis, radius of gyration and visitation measures, urban scaling, detrended fluctuation analysis, activity based modeling</li>
+            <li>Discrete choice, latent class and hidden Markov models, ICLV, MrP, Bayesian hierarchical models, time series and panel methods</li>
+            <li>Quantum-inspired methods, neural networks, transformers, clustering, Random Forest, large language models and retrieval pipelines</li>
+            <li>Travel demand modeling, network and accessibility analysis, Aimsun, Synchro, ArcGIS Pro, spatial regression</li>
+          </ul>
+        </div>
       </div>
-    </div>
-    <div class="award-card">
-      <div class="award-year">2026</div>
-      <div>
-        <div class="award-name">Dean's Fellowship</div>
-        <div class="award-org">University of Nebraska Lincoln</div>
-      </div>
-    </div>
-    <div class="award-card">
-      <div class="award-year">2025</div>
-      <div>
-        <div class="award-name">Outstanding Graduate Research and Creative Activities Award</div>
-        <div class="award-org">College of Engineering, University of Nebraska Lincoln</div>
-      </div>
-    </div>
-    <div class="award-card">
-      <div class="award-year">2025</div>
-      <div>
-        <div class="award-name">Milton Mohr Graduate Fellowship</div>
-        <div class="award-org">For outstanding academic performance</div>
-      </div>
-    </div>
-    <div class="award-card">
-      <div class="award-year">2024 to 26</div>
-      <div>
-        <div class="award-name">Patrick T. McCoy Fund for Engineering Excellence</div>
-        <div class="award-org">Awarded three times</div>
-      </div>
-    </div>
-    <div class="award-card">
-      <div class="award-year">2024 to 26</div>
-      <div>
-        <div class="award-name">NTC and MATC Travel Scholarship</div>
-        <div class="award-org">Awarded three times</div>
-      </div>
-    </div>
-    <div class="award-card">
-      <div class="award-year">2024 to 25</div>
-      <div>
-        <div class="award-name">Graduate Student Travel Award</div>
-        <div class="award-org">University of Nebraska Lincoln</div>
-      </div>
-    </div>
-    <div class="award-card">
-      <div class="award-year">2023 to 24</div>
-      <div>
-        <div class="award-name">College of Engineering Professional Development Fellowship</div>
-        <div class="award-org">Awarded twice</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid" style="margin-top:2.4rem">
-    <div class="info-card">
-      <h3>Peer review</h3>
-      <ul>
-        <li>Transportation Research Part A, Policy and Practice</li>
-        <li>Transportation Research Part D, Transport and Environment</li>
-        <li>Transportation Research Part F, Traffic Psychology and Behaviour</li>
-        <li>Transportation Research Board Annual Meeting</li>
-        <li>Bridging Transportation Researchers Conference</li>
-      </ul>
-    </div>
-    <div class="info-card">
-      <h3>Service</h3>
-      <ul>
-        <li>President, ITE Student Chapter, University of Nebraska Lincoln, 2022 to 2024</li>
-        <li>Student Advisory Board Member, Prairie, the College of Engineering AI initiative, 2026</li>
-        <li>Technical coordinator, Bridging Transportation Researchers online conference</li>
-      </ul>
-    </div>
-    <div class="info-card">
-      <h3>Technical skills</h3>
-      <ul>
-        <li>Python, R, SAS, Stan, SQL, PyTorch, Git, high performance computing</li>
-        <li>Discrete choice, latent class and hidden Markov models, ICLV, MrP, Bayesian hierarchical models</li>
-        <li>Quantum-inspired methods, neural networks, transformers, clustering, Random Forest</li>
-        <li>GPS trace analysis, urban scaling, travel demand modeling, ArcGIS Pro, spatial regression</li>
-      </ul>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="section-label">Get in Touch</div>
-  <h2 class="section-title">Contact</h2>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <div class="contact-row">
-        <svg class="contact-icon"><use href="#i-mail"/></svg>
-        <div>
-          <div class="contact-label">Email</div>
-          <div class="contact-val"><a href="mailto:oarmantalab2@huskers.unl.edu">oarmantalab2@huskers.unl.edu</a></div>
+<section id="contact" class="alt">
+  <div class="wrap">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-intro">
+      I am always glad to talk about travel behavior, mobility data and quantum-inspired modeling.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-row">
+          <svg class="contact-ic"><use href="#i-mail"/></svg>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val"><a href="mailto:oarmantalab2@huskers.unl.edu">oarmantalab2@huskers.unl.edu</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <svg class="contact-ic"><use href="#i-pin"/></svg>
+          <div>
+            <div class="contact-label">Office</div>
+            <div class="contact-val">WHIT 362E, Prem Paul Research Center<br>Lincoln, Nebraska 68503</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <svg class="contact-ic"><use href="#i-cap"/></svg>
+          <div>
+            <div class="contact-label">Advisor</div>
+            <div class="contact-val">Wissam Kontar<br>University of Nebraska Lincoln</div>
+          </div>
         </div>
       </div>
-      <div class="contact-row">
-        <svg class="contact-icon"><use href="#i-pin"/></svg>
-        <div>
-          <div class="contact-label">Office</div>
-          <div class="contact-val">WHIT 362E, Prem Paul Research Center<br>Lincoln, Nebraska 68503</div>
-        </div>
+      <div class="connect-links">
+        <a href="https://github.com/oarmantalab" target="_blank" rel="noopener" class="connect-link"><svg><use href="#i-github"/></svg> <span>GitHub</span><span class="sub">code and replication</span></a>
+        <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" rel="noopener" class="connect-link"><svg><use href="#i-scholar"/></svg> <span>Google Scholar</span></a>
+        <a href="https://www.linkedin.com/in/omid-armantalab-087145197" target="_blank" rel="noopener" class="connect-link"><svg><use href="#i-linkedin"/></svg> <span>LinkedIn</span></a>
+        <a href="https://www.researchgate.net/profile/Omid-Armantalab-2" target="_blank" rel="noopener" class="connect-link"><svg><use href="#i-rg"/></svg> <span>ResearchGate</span></a>
+        <a href="files/CV_Armantalab.pdf" class="connect-link"><svg><use href="#i-doc"/></svg> <span>Curriculum Vitae</span><span class="sub">PDF</span></a>
       </div>
-      <div class="contact-row">
-        <svg class="contact-icon"><use href="#i-cap"/></svg>
-        <div>
-          <div class="contact-label">Advisor</div>
-          <div class="contact-val">Wissam Kontar<br>University of Nebraska Lincoln</div>
-        </div>
-      </div>
-    </div>
-    <div class="connect-links">
-      <a href="https://github.com/oarmantalab" target="_blank" rel="noopener" class="connect-link"><svg class="connect-link-icon"><use href="#i-github"/></svg><span>GitHub</span></a>
-      <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" rel="noopener" class="connect-link"><svg class="connect-link-icon"><use href="#i-scholar"/></svg><span>Google Scholar</span></a>
-      <a href="https://www.linkedin.com/in/omid-armantalab-087145197" target="_blank" rel="noopener" class="connect-link"><svg class="connect-link-icon"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a>
-      <a href="https://www.researchgate.net/profile/Omid-Armantalab-2" target="_blank" rel="noopener" class="connect-link"><svg class="connect-link-icon"><use href="#i-doc"/></svg><span>ResearchGate</span></a>
-      <a href="mailto:oarmantalab2@huskers.unl.edu" class="connect-link"><svg class="connect-link-icon"><use href="#i-mail"/></svg><span>Send Email</span></a>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 Omid Armantalab &nbsp;·&nbsp; University of Nebraska Lincoln &nbsp;·&nbsp;
-  <a href="https://oarmantalab.github.io">oarmantalab.github.io</a> &nbsp;·&nbsp;
-  <a href="https://github.com/oarmantalab" target="_blank" rel="noopener">GitHub</a></p>
+  <div class="footer-inner">
+    <p>&#169; 2026 Omid Armantalab &nbsp;&#183;&nbsp; University of Nebraska Lincoln &nbsp;&#183;&nbsp; <a href="https://oarmantalab.github.io">oarmantalab.github.io</a></p>
+    <div class="footer-icons">
+      <a href="https://github.com/oarmantalab" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=WrGMhSIAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg><use href="#i-scholar"/></svg></a>
+      <a href="https://www.linkedin.com/in/omid-armantalab-087145197" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+      <a href="mailto:oarmantalab2@huskers.unl.edu" title="Email" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
+    </div>
+  </div>
 </footer>
 
 <script>
-function filterPubs(status, btn) {
-  document.querySelectorAll('.pub-filter').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.pub-item').forEach(item => {
-    item.style.display = (status === 'all' || item.dataset.status === status) ? 'grid' : 'none';
+(function () {
+  var buttons = document.querySelectorAll('.pub-filter');
+  var items = document.querySelectorAll('.pub-item');
+
+  function apply(filter) {
+    var n = 0;
+    items.forEach(function (item) {
+      var show = (filter === 'all') || (item.dataset.status === filter);
+      item.style.display = show ? '' : 'none';
+      if (show) {
+        n += 1;
+        var num = item.querySelector('.pub-num');
+        if (num) { num.textContent = (n < 10 ? '0' : '') + n; }
+      }
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      apply(btn.dataset.filter);
+    });
   });
-}
+
+  apply('all');
+})();
 </script>
 </body>
 </html>
