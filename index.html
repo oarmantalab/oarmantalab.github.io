@@ -159,6 +159,7 @@
   .venue-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .venue-chip { font-size: 13px; padding: 6px 13px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); color: var(--text-mid); }
 
+  .chapter-body > * { min-width: 0; }
   /* SCALE BLOCKS */
   .chapter { padding: 2.2rem 0; border-top: 1px solid var(--border); }
   .chapter:first-of-type { border-top: 2px solid var(--navy); }
@@ -442,6 +443,9 @@
             <span class="venue-chip">Transport Policy</span>
             <span class="venue-chip">Journal of Choice Modelling</span>
             <span class="venue-chip">Travel Behaviour and Society</span>
+            <span class="venue-chip">Transportation Research Record</span>
+            <span class="venue-chip">Journal of Transportation Engineering, Part A: Systems</span>
+            <span class="venue-chip">Resources, Conservation and Recycling</span>
           </div>
         </div>
         <div class="venue-group">
@@ -479,70 +483,29 @@
       <div class="chapter-body">
         <div class="chapter-text">
           <p>
-            Standard choice models give a traveler one set of preferences and ask which alternative wins.
-            That framing struggles with two things people plainly do: carry competing tendencies at the
-            same time, and change which tendency is active as context changes.
+            Standard models give a traveler one fixed set of preferences and treat activity, mode and duration one at a time. People do not behave that way. The same person drives to work on Tuesday, walks to the shops on Saturday and stays home on Sunday.
           </p>
           <p>
-            I represent a traveler as a state in a feature space, written as a density matrix. Activity
-            and context variables are lifted with random Fourier features, the state is activated by the
-            context of the moment, and choice probabilities come from the Born rule. The state is then
-            updated, so the representation evolves day by day rather than being re-estimated from scratch.
+            I represent each traveler as a density matrix, a quantum-inspired object that holds a mixture of behaviors at once. Each episode, joining activity, mode and duration, is lifted into a feature space with random Fourier features. Context sets how strongly each behavioral profile is active, the Born rule scores the observed episode, and the state is updated, so the representation evolves over time instead of staying fixed.
           </p>
           <p>
-            Estimated on TimeUse+, a smartphone-based survey of daily travel and time use collected in
-            Switzerland, the representation tracks within-person change that a fixed-preference model
-            cannot express, while remaining a probability model that can be scored and compared.
+            On TimeUse+, 1,310 participants observed for 28 days in Switzerland, the model recovers three distinct profiles without supervision: commuter, shopper and leisure, and home anchor. Context effects come from the data, with mornings and trip distance activating the commuter and Saturday middays activating shopping and leisure. A multinomial logit, a latent class model and a hidden Markov model on the same data agree with these profiles, but none of them holds a mixture that evolves with context.
           </p>
           <div class="chapter-meta">
             <span class="meta-pill">TimeUse+, Switzerland</span>
-            <span class="meta-pill">Density matrices and the Born rule</span>
+            <span class="meta-pill">Density matrices</span>
             <span class="meta-pill">Random Fourier features</span>
+            <span class="meta-pill">Born rule</span>
             <span class="meta-pill">Under review, Transportation Research Part C</span>
             <a href="https://github.com/oarmantalab/A-Quantum-Inspired-Representation-of-Dynamic-Travel-Behavior" target="_blank" rel="noopener" class="meta-pill link"><svg><use href="#i-github"/></svg> Code</a>
           </div>
         </div>
         <div class="figure">
-          <div class="figure-scroll"><svg viewBox="0 0 560 352" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Four step pipeline: activities and context, lift to a feature space, state as a density matrix, score and update">
-            <!-- step 1 -->
-            <rect x="26" y="18" width="430" height="56" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <circle cx="56" cy="46" r="13" fill="#eaf2fa"/><text x="56" y="51" text-anchor="middle" font-size="13" font-weight="600" fill="#2a6fb0">1</text>
-            <text x="80" y="42" font-size="14.5" font-weight="500" fill="#16233d">Activities, timing and context</text>
-            <text x="80" y="61" font-size="12.5" fill="#777789">what the traveler did, when, and under what conditions</text>
-            <path d="M241 74 L241 92" stroke="#b9b9c8" stroke-width="1.5"/><path d="M241 98 l-5 -9 h10 z" fill="#b9b9c8"/>
-            <!-- step 2 -->
-            <rect x="26" y="100" width="430" height="56" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <circle cx="56" cy="128" r="13" fill="#eaf2fa"/><text x="56" y="133" text-anchor="middle" font-size="13" font-weight="600" fill="#2a6fb0">2</text>
-            <text x="80" y="124" font-size="14.5" font-weight="500" fill="#16233d">Lift into a feature space</text>
-            <text x="80" y="143" font-size="12.5" fill="#777789">random Fourier features give a nonlinear embedding</text>
-            <path d="M241 156 L241 174" stroke="#b9b9c8" stroke-width="1.5"/><path d="M241 180 l-5 -9 h10 z" fill="#b9b9c8"/>
-            <!-- step 3 -->
-            <rect x="26" y="182" width="430" height="68" rx="9" fill="#ffffff" stroke="#2a6fb0" stroke-width="1.6"/>
-            <circle cx="56" cy="216" r="13" fill="#2a6fb0"/><text x="56" y="221" text-anchor="middle" font-size="13" font-weight="600" fill="#ffffff">3</text>
-            <text x="80" y="206" font-size="14.5" font-weight="500" fill="#16233d">The state, as a density matrix</text>
-            <text x="80" y="225" font-size="12.5" fill="#777789">several tendencies held at once, with their</text>
-            <text x="80" y="241" font-size="12.5" fill="#777789">overlaps kept in the off diagonal</text>
-            <g fill="#2a6fb0">
-              <rect x="376" y="192" width="14" height="14" rx="2" opacity="1"/><rect x="394" y="192" width="14" height="14" rx="2" opacity="0.4"/><rect x="412" y="192" width="14" height="14" rx="2" opacity="0.25"/>
-              <rect x="376" y="210" width="14" height="14" rx="2" opacity="0.4"/><rect x="394" y="210" width="14" height="14" rx="2" opacity="0.85"/><rect x="412" y="210" width="14" height="14" rx="2" opacity="0.5"/>
-              <rect x="376" y="228" width="14" height="14" rx="2" opacity="0.25"/><rect x="394" y="228" width="14" height="14" rx="2" opacity="0.5"/><rect x="412" y="228" width="14" height="14" rx="2" opacity="0.7"/>
-            </g>
-            <path d="M241 250 L241 268" stroke="#b9b9c8" stroke-width="1.5"/><path d="M241 274 l-5 -9 h10 z" fill="#b9b9c8"/>
-            <!-- step 4 -->
-            <rect x="26" y="276" width="430" height="56" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <circle cx="56" cy="304" r="13" fill="#eaf2fa"/><text x="56" y="309" text-anchor="middle" font-size="13" font-weight="600" fill="#2a6fb0">4</text>
-            <text x="80" y="300" font-size="14.5" font-weight="500" fill="#16233d">Score the choice, then update the state</text>
-            <text x="80" y="319" font-size="12.5" fill="#777789">the Born rule gives probabilities, the day revises the state</text>
-            <!-- feedback loop -->
-            <path d="M462 304 C 510 304, 510 216, 468 216" fill="none" stroke="#2a6fb0" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <path d="M462 216 l9 -5 v10 z" fill="#2a6fb0"/>
-            <text x="524" y="268" font-size="11.5" fill="#2a6fb0" transform="rotate(-90 524 268)" text-anchor="middle">each new day</text>
-          </svg>
+          <div class="figure-scroll"><svg viewBox="0 0 560 396" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Three behavioral profiles learned from data are weighted by context, and each traveler state is predicted, scored with the Born rule, and updated at every episode"><text x="26" y="18" font-size="11" letter-spacing="1.4" font-weight="600" fill="#777789">THREE PROFILES LEARNED FROM DATA</text><rect x="26" y="28" width="160" height="96" rx="9" fill="#ffffff" stroke="#dfdfe9"/><rect x="26" y="28" width="160" height="4" rx="2" fill="#2a6fb0"/><rect x="86.5" y="42.0" width="11" height="11" rx="2" fill="#2a6fb0"/><rect x="100.5" y="42.0" width="11" height="11" rx="2" fill="#eaf2fa"/><rect x="114.5" y="42.0" width="11" height="11" rx="2" fill="#eaf2fa"/><rect x="86.5" y="56.0" width="11" height="11" rx="2" fill="#eaf2fa"/><rect x="100.5" y="56.0" width="11" height="11" rx="2" fill="#2a6fb0"/><rect x="114.5" y="56.0" width="11" height="11" rx="2" fill="#eaf2fa"/><rect x="86.5" y="70.0" width="11" height="11" rx="2" fill="#eaf2fa"/><rect x="100.5" y="70.0" width="11" height="11" rx="2" fill="#eaf2fa"/><rect x="114.5" y="70.0" width="11" height="11" rx="2" fill="#2a6fb0"/><rect x="100.5" y="42.0" width="11" height="11" rx="2" fill="#2a6fb0" opacity="0.45"/><rect x="86.5" y="56.0" width="11" height="11" rx="2" fill="#2a6fb0" opacity="0.45"/><text x="106" y="96" text-anchor="middle" font-size="14" font-weight="500" fill="#16233d">Commuter</text><text x="106" y="114" text-anchor="middle" font-size="11.5" fill="#777789">morning, trip distance</text><path d="M106 124 L106 138" stroke="#9a9aab" stroke-width="1.6"/><path d="M106 144 l-5 -9 h10 z" fill="#9a9aab"/><rect x="200" y="28" width="160" height="96" rx="9" fill="#ffffff" stroke="#dfdfe9"/><rect x="200" y="28" width="160" height="4" rx="2" fill="#b8822a"/><rect x="260.5" y="42.0" width="11" height="11" rx="2" fill="#b8822a"/><rect x="274.5" y="42.0" width="11" height="11" rx="2" fill="#fbf2e2"/><rect x="288.5" y="42.0" width="11" height="11" rx="2" fill="#fbf2e2"/><rect x="260.5" y="56.0" width="11" height="11" rx="2" fill="#fbf2e2"/><rect x="274.5" y="56.0" width="11" height="11" rx="2" fill="#b8822a"/><rect x="288.5" y="56.0" width="11" height="11" rx="2" fill="#fbf2e2"/><rect x="260.5" y="70.0" width="11" height="11" rx="2" fill="#fbf2e2"/><rect x="274.5" y="70.0" width="11" height="11" rx="2" fill="#fbf2e2"/><rect x="288.5" y="70.0" width="11" height="11" rx="2" fill="#b8822a"/><rect x="274.5" y="42.0" width="11" height="11" rx="2" fill="#b8822a" opacity="0.45"/><rect x="260.5" y="56.0" width="11" height="11" rx="2" fill="#b8822a" opacity="0.45"/><text x="280" y="96" text-anchor="middle" font-size="14" font-weight="500" fill="#16233d">Shopper and leisure</text><text x="280" y="114" text-anchor="middle" font-size="11.5" fill="#777789">Saturday, midday</text><path d="M280 124 L280 138" stroke="#9a9aab" stroke-width="1.6"/><path d="M280 144 l-5 -9 h10 z" fill="#9a9aab"/><rect x="374" y="28" width="160" height="96" rx="9" fill="#ffffff" stroke="#dfdfe9"/><rect x="374" y="28" width="160" height="4" rx="2" fill="#15806b"/><rect x="434.5" y="42.0" width="11" height="11" rx="2" fill="#15806b"/><rect x="448.5" y="42.0" width="11" height="11" rx="2" fill="#e4f3ef"/><rect x="462.5" y="42.0" width="11" height="11" rx="2" fill="#e4f3ef"/><rect x="434.5" y="56.0" width="11" height="11" rx="2" fill="#e4f3ef"/><rect x="448.5" y="56.0" width="11" height="11" rx="2" fill="#15806b"/><rect x="462.5" y="56.0" width="11" height="11" rx="2" fill="#e4f3ef"/><rect x="434.5" y="70.0" width="11" height="11" rx="2" fill="#e4f3ef"/><rect x="448.5" y="70.0" width="11" height="11" rx="2" fill="#e4f3ef"/><rect x="462.5" y="70.0" width="11" height="11" rx="2" fill="#15806b"/><rect x="448.5" y="42.0" width="11" height="11" rx="2" fill="#15806b" opacity="0.45"/><rect x="434.5" y="56.0" width="11" height="11" rx="2" fill="#15806b" opacity="0.45"/><text x="454" y="96" text-anchor="middle" font-size="14" font-weight="500" fill="#16233d">Home anchor</text><text x="454" y="114" text-anchor="middle" font-size="11.5" fill="#777789">afternoon, evening, Sunday</text><path d="M454 124 L454 138" stroke="#9a9aab" stroke-width="1.6"/><path d="M454 144 l-5 -9 h10 z" fill="#9a9aab"/><rect x="26" y="144" width="508" height="32" rx="16" fill="#eaf2fa"/><text x="280" y="165" text-anchor="middle" font-size="13" fill="#2a6fb0" font-weight="500">Today's context sets how strongly each profile is active</text><path d="M104 176 L104 194" stroke="#9a9aab" stroke-width="1.6"/><path d="M104 200 l-5 -9 h10 z" fill="#9a9aab"/><rect x="26" y="200" width="156" height="78" rx="9" fill="#ffffff" stroke="#dfdfe9" stroke-width="1"/><circle cx="50" cy="224" r="12" fill="#2a6fb0"/><text x="50" y="229" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">1</text><text x="70" y="229" font-size="15" font-weight="500" fill="#16233d">Predict</text><text x="40" y="254" font-size="11.8" fill="#777789">Last state blended</text><text x="40" y="269" font-size="11.8" fill="#777789">with active profiles</text><rect x="202" y="200" width="156" height="78" rx="9" fill="#ffffff" stroke="#2a6fb0" stroke-width="1.8"/><circle cx="226" cy="224" r="12" fill="#2a6fb0"/><text x="226" y="229" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">2</text><text x="246" y="229" font-size="15" font-weight="500" fill="#16233d">Score</text><text x="216" y="254" font-size="11.8" fill="#777789">Born rule scores the</text><text x="216" y="269" font-size="11.8" fill="#777789">observed episode</text><rect x="378" y="200" width="156" height="78" rx="9" fill="#ffffff" stroke="#dfdfe9" stroke-width="1"/><circle cx="402" cy="224" r="12" fill="#2a6fb0"/><text x="402" y="229" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">3</text><text x="422" y="229" font-size="15" font-weight="500" fill="#16233d">Update</text><text x="392" y="254" font-size="11.8" fill="#777789">State moves toward</text><text x="392" y="269" font-size="11.8" fill="#777789">what was observed</text><path d="M182 239 L196 239" stroke="#9a9aab" stroke-width="1.6"/><path d="M202 239 l-9 -5 v10 z" fill="#9a9aab"/><path d="M358 239 L372 239" stroke="#9a9aab" stroke-width="1.6"/><path d="M378 239 l-9 -5 v10 z" fill="#9a9aab"/><path d="M456 278 L456 304 L104 304 L104 284" fill="none" stroke="#2a6fb0" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M104 278 l-5 9 h10 z" fill="#2a6fb0"/><rect x="196" y="294" width="168" height="20" fill="#ffffff"/><text x="280" y="308" text-anchor="middle" font-size="12" fill="#2a6fb0" font-style="italic">next episode, the state evolves</text><rect x="26" y="334" width="508" height="46" rx="9" fill="#f4f5f8"/><text x="280" y="355" text-anchor="middle" font-size="12.5" fill="#474757"><tspan font-weight="600" fill="#16233d">TimeUse+, Switzerland</tspan> · 1,310 participants · 146,318 episodes · 28 days</text><text x="280" y="372" text-anchor="middle" font-size="11.5" fill="#777789">activity, mode and duration modeled jointly</text></svg>
           </div>
           <div class="figure-hint">Scroll sideways to see the whole figure.</div>
           <div class="figure-caption">
-            <strong>The traveler as a state.</strong> Context activates
-            the state, the Born rule turns it into choice probabilities, and each observed day revises it.
+            <strong>Predict, score, update.</strong> Context weights the three learned profiles, the traveler state is predicted, scored against the observed episode with the Born rule, and updated before the next episode.
           </div>
         </div>
       </div>
@@ -557,24 +520,17 @@
       <div class="chapter-body">
         <div class="chapter-text">
           <p>
-            Emergencies are usually studied as a short shock followed by a return to normal. Using
-            YJMob100K, a large set of anonymized mobility traces, I follow behavior across an extended
-            emergency period instead, long enough to see whether what changes actually changes back.
+            How do groups of travelers move under normal and emergency conditions, and how does that change as a disruption continues? Using YJMob100K, anonymized trajectories of 25,000 people over 75 days, 60 normal and 15 under an undisclosed emergency, I compare a normal period with the emergency period.
           </p>
           <p>
-            Travelers split into returners, who revisit a small and stable set of places, and explorers,
-            who keep adding new ones. Measuring each group with radius of gyration and visitation
-            statistics shows that the split itself moves during the emergency, and that the recovery is
-            partial: the composition of the population does not simply snap back to where it started.
+            Each person is classified from the trajectory alone, with no survey and no demographics. Returners concentrate their range on their top four places, while explorers spread it across many. During the emergency, 37.6% of explorers became returners against 21.4% in the other direction, while between two normal periods both directions sit near one in four. Explorers cut long distance travel the most.
           </p>
           <p>
-            The result matters for how we read accessibility after a crisis. A city can look recovered in
-            aggregate while the balance of behavior inside it has shifted, which changes what a local
-            amenity is worth and who benefits from it.
+            The difference becomes visible only with at least two weeks of matched data, so monitoring that samples a few days cannot see it. At a 500 m resolution, returners concentrate in the center, which is rich in points of interest, a pattern that coarser county level analysis would hide.
           </p>
           <div class="chapter-meta">
-            <span class="meta-pill">YJMob100K mobility traces</span>
-            <span class="meta-pill">Returners and explorers</span>
+            <span class="meta-pill">YJMob100K, 25,000 people</span>
+            <span class="meta-pill">Normal and emergency periods</span>
             <span class="meta-pill">Radius of gyration</span>
             <span class="meta-pill">In press, Transportation Research Interdisciplinary Perspectives</span>
             <a href="https://arxiv.org/abs/2510.00469" target="_blank" rel="noopener" class="meta-pill link"><svg><use href="#i-ext"/></svg> Preprint</a>
@@ -582,59 +538,11 @@
           </div>
         </div>
         <div class="figure">
-          <div class="figure-scroll"><svg viewBox="0 0 560 378" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Returners revisit a small set of places while explorers keep adding new ones, and the balance between the two groups shifts over an emergency">
-            <text x="30" y="22" font-size="12.5" font-weight="600" letter-spacing="1.1" fill="#8f6418">RETURNER</text>
-            <text x="300" y="22" font-size="12.5" font-weight="600" letter-spacing="1.1" fill="#c1551f">EXPLORER</text>
-            <rect x="26" y="32" width="244" height="148" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <rect x="290" y="32" width="244" height="148" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <!-- returner: tight loop -->
-            <g>
-              <circle cx="148" cy="106" r="46" fill="none" stroke="#b8822a" stroke-width="1" stroke-dasharray="3 4" opacity="0.7"/>
-              <path d="M148 106 L118 78 M148 106 L182 84 M148 106 L176 134 M148 106 L112 128" stroke="#b8822a" stroke-width="1.6"/>
-              <path d="M118 78 L182 84 M176 134 L112 128" stroke="#b8822a" stroke-width="1" opacity="0.5"/>
-              <circle cx="118" cy="78" r="6" fill="#b8822a"/><circle cx="182" cy="84" r="6" fill="#b8822a"/>
-              <circle cx="176" cy="134" r="6" fill="#b8822a"/><circle cx="112" cy="128" r="6" fill="#b8822a"/>
-              <rect x="140" y="98" width="17" height="17" rx="3" fill="#16233d"/>
-              <text x="148" y="200" text-anchor="middle" font-size="12" fill="#777789">a small, stable set of places</text>
-            </g>
-            <!-- explorer: spread -->
-            <g>
-              <path d="M412 106 L352 64 M412 106 L470 58 M412 106 L498 104 M412 106 L452 150 M412 106 L336 132 M412 106 L376 162" stroke="#c1551f" stroke-width="1.4"/>
-              <circle cx="352" cy="64" r="5.5" fill="#c1551f"/><circle cx="470" cy="58" r="5.5" fill="#c1551f"/>
-              <circle cx="498" cy="104" r="5.5" fill="#c1551f"/><circle cx="452" cy="150" r="5.5" fill="#c1551f"/>
-              <circle cx="336" cy="132" r="5.5" fill="#c1551f"/><circle cx="376" cy="162" r="5.5" fill="#c1551f"/>
-              <rect x="404" y="98" width="17" height="17" rx="3" fill="#16233d"/>
-              <text x="412" y="200" text-anchor="middle" font-size="12" fill="#777789">new places keep being added</text>
-            </g>
-            <!-- composition shift -->
-            <text x="30" y="238" font-size="13" font-weight="500" fill="#16233d">The balance shifts, and does not fully return</text>
-            <g>
-              <!-- before -->
-              <rect x="40" y="262" width="96" height="38" fill="#c1551f" opacity="0.85"/>
-              <rect x="40" y="300" width="96" height="52" fill="#b8822a" opacity="0.9"/>
-              <!-- during -->
-              <rect x="186" y="262" width="96" height="20" fill="#c1551f" opacity="0.85"/>
-              <rect x="186" y="282" width="96" height="70" fill="#b8822a" opacity="0.9"/>
-              <!-- after -->
-              <rect x="332" y="262" width="96" height="30" fill="#c1551f" opacity="0.85"/>
-              <rect x="332" y="292" width="96" height="60" fill="#b8822a" opacity="0.9"/>
-              <text x="88" y="370" text-anchor="middle" font-size="12.5" fill="#474757">Before</text>
-              <text x="234" y="370" text-anchor="middle" font-size="12.5" fill="#474757">During</text>
-              <text x="380" y="370" text-anchor="middle" font-size="12.5" fill="#474757">After</text>
-            </g>
-            <g>
-              <rect x="446" y="272" width="12" height="12" rx="2" fill="#c1551f" opacity="0.85"/>
-              <text x="464" y="282" font-size="11.5" fill="#474757">explorers</text>
-              <rect x="446" y="298" width="12" height="12" rx="2" fill="#b8822a" opacity="0.9"/>
-              <text x="464" y="308" font-size="11.5" fill="#474757">returners</text>
-            </g>
-          </svg>
+          <div class="figure-scroll"><svg viewBox="0 0 560 392" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Returners and explorers are defined from trajectories. During the emergency 37.6 percent of explorers became returners and 21.4 percent of returners became explorers"><text x="26" y="18" font-size="11" letter-spacing="1.4" font-weight="600" fill="#777789">TWO WAYS OF MOVING, READ FROM TRAJECTORIES</text><rect x="26" y="28" width="244" height="84" rx="9" fill="#fdeee6"/><rect x="26" y="28" width="5" height="84" rx="2" fill="#c1551f"/><text x="48" y="56" font-size="16" font-weight="600" fill="#c1551f">Returners</text><text x="48" y="80" font-size="12.5" fill="#474757">Top four places cover more</text><text x="48" y="97" font-size="12.5" fill="#474757">than half of their range</text><rect x="290" y="28" width="244" height="84" rx="9" fill="#eaf2fa"/><rect x="290" y="28" width="5" height="84" rx="2" fill="#2a6fb0"/><text x="312" y="56" font-size="16" font-weight="600" fill="#2a6fb0">Explorers</text><text x="312" y="80" font-size="12.5" fill="#474757">Top four places cover less</text><text x="312" y="97" font-size="12.5" fill="#474757">than half of their range</text><text x="80" y="150" text-anchor="middle" font-size="11" letter-spacing="1.2" font-weight="600" fill="#15806b">NORMAL</text><text x="226" y="150" text-anchor="middle" font-size="11" letter-spacing="1.2" font-weight="600" fill="#c1551f">EMERGENCY</text><rect x="34" y="166" width="92" height="38" rx="8" fill="#fdeee6" stroke="#c1551f" stroke-width="1.3"/><text x="80" y="190" text-anchor="middle" font-size="12.5" font-weight="500" fill="#c1551f">Returners</text><rect x="34" y="262" width="92" height="38" rx="8" fill="#eaf2fa" stroke="#2a6fb0" stroke-width="1.3"/><text x="80" y="286" text-anchor="middle" font-size="12.5" font-weight="500" fill="#2a6fb0">Explorers</text><rect x="180" y="166" width="92" height="38" rx="8" fill="#fdeee6" stroke="#c1551f" stroke-width="1.3"/><text x="226" y="190" text-anchor="middle" font-size="12.5" font-weight="500" fill="#c1551f">Returners</text><rect x="180" y="262" width="92" height="38" rx="8" fill="#eaf2fa" stroke="#2a6fb0" stroke-width="1.3"/><text x="226" y="286" text-anchor="middle" font-size="12.5" font-weight="500" fill="#2a6fb0">Explorers</text><path d="M126 185 L172 185" stroke="#c9c9d6" stroke-width="1.4"/><path d="M178 185 l-8 -4.5 v9 z" fill="#c9c9d6"/><path d="M126 281 L172 281" stroke="#c9c9d6" stroke-width="1.4"/><path d="M178 281 l-8 -4.5 v9 z" fill="#c9c9d6"/><path d="M126 268 L171 205" stroke="#c1551f" stroke-width="4.5" stroke-linecap="round"/><path d="M178 196 l-3 14 l-10 -7 z" fill="#c1551f"/><path d="M126 198 L171 260" stroke="#2a6fb0" stroke-width="2.2" stroke-linecap="round"/><path d="M177 268 l-11 -6 l8 -6 z" fill="#2a6fb0"/><text x="306" y="198" font-size="32" font-weight="600" fill="#c1551f">37.6%</text><text x="410" y="184" font-size="12.5" fill="#474757">of explorers became</text><text x="410" y="201" font-size="12.5" fill="#474757">returners</text><text x="306" y="290" font-size="32" font-weight="600" fill="#2a6fb0">21.4%</text><text x="410" y="276" font-size="12.5" fill="#474757">of returners became</text><text x="410" y="293" font-size="12.5" fill="#474757">explorers</text><path d="M300 236 L534 236" stroke="#dfdfe9"/><rect x="26" y="330" width="508" height="48" rx="9" fill="#f4f5f8"/><text x="280" y="350" text-anchor="middle" font-size="12.3" fill="#474757">Between two normal periods, both directions sit near one in four.</text><text x="280" y="367" text-anchor="middle" font-size="12.3" fill="#474757">The imbalance belongs to the emergency.</text></svg>
           </div>
           <div class="figure-hint">Scroll sideways to see the whole figure.</div>
           <div class="figure-caption">
-            <strong>Two behavioral groups, measured from mobility traces.</strong> Bar heights are
-            schematic and show the direction of the result: the share of returners rises during the
-            emergency and only partly recovers afterwards.
+            <strong>Normal against emergency.</strong> Groups are defined with k = 4 places. During the emergency far more explorers became returners than the reverse, while the structure of the two groups stayed intact.
           </div>
         </div>
       </div>
@@ -644,78 +552,32 @@
     <div class="chapter">
       <div class="chapter-head">
         <span class="chapter-scale scale-city">City scale</span>
-        <span class="chapter-title">Urban population scaling laws under disruption</span>
+        <span class="chapter-title">Urban population scaling laws under emergency</span>
       </div>
       <div class="chapter-body">
         <div class="chapter-text">
           <p>
-            Cities obey scaling laws: activity grows with population in a regular way, and the exponent of
-            that relationship is remarkably stable across places. What has not been tested is whether the
-            laws themselves survive a disruption, or whether they are a feature of ordinary conditions only.
+            The number of people in each part of a city swings over time, and the swings follow two scaling laws. In time, the fluctuation grows as a power of the observation window. In space, it decays with distance from the city center. The two combine in one model with three parameters. Whether these laws survive an emergency had not been tested.
           </p>
           <p>
-            I test this directly, measuring population and activity scaling before, during and after
-            emergency periods in Japan, Manila and Phoenix. The exponent is the quantity of interest:
-            if it holds, the city reorganizes without changing the rule that relates its size to its
-            activity, which is a much stronger form of resilience than a simple return to pre-event levels.
+            I test both laws, measured with detrended fluctuation analysis, in four cases from independent sources: Japan under normal conditions and during an emergency, Manila during Typhoon Rammasun in 2014, and Phoenix during a severe thunderstorm in 2014. Both laws hold in every case, with an average fit in Japan of 0.96 during the emergency against 0.97 in normal conditions, and one model, estimated again for each case, reproduces the observed fluctuations in all four.
           </p>
           <p>
-            Treating the exponent as the resilience measure gives planners something comparable across
-            cities and across events, rather than one recovery curve per place.
+            The emergency shifts the parameters but not the form. In Japan the gradient parameter moves by about 12% and the two exponents by 3 to 5%, so fluctuations become slightly more even across space. Models calibrated in normal times remain usable during a disruption.
           </p>
           <div class="chapter-meta">
             <span class="meta-pill">Japan, Manila and Phoenix</span>
-            <span class="meta-pill">Urban scaling exponents</span>
+            <span class="meta-pill">Temporal and spatial scaling</span>
             <span class="meta-pill">Detrended fluctuation analysis</span>
-            <span class="meta-pill">Manuscript in preparation for submission</span>
+            <span class="meta-pill">In preparation</span>
           </div>
         </div>
         <div class="figure">
-          <div class="figure-scroll"><svg viewBox="0 0 560 340" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Log-log plot of activity against city size, showing the same scaling slope during an emergency at a lower level">
-            <!-- axes -->
-            <line x1="70" y1="40" x2="70" y2="272" stroke="#c6c6d4" stroke-width="1.3"/>
-            <line x1="70" y1="272" x2="524" y2="272" stroke="#c6c6d4" stroke-width="1.3"/>
-            <g stroke="#eeeef4" stroke-width="1">
-              <line x1="70" y1="214" x2="524" y2="214"/><line x1="70" y1="156" x2="524" y2="156"/><line x1="70" y1="98" x2="524" y2="98"/>
-            </g>
-            <!-- normal line -->
-            <line x1="104" y1="222" x2="498" y2="68" stroke="#15806b" stroke-width="2.4"/>
-            <g fill="#15806b">
-              <circle cx="128" cy="210" r="4.5"/><circle cx="186" cy="191" r="4.5"/><circle cx="238" cy="166" r="4.5"/>
-              <circle cx="296" cy="150" r="4.5"/><circle cx="352" cy="124" r="4.5"/><circle cx="416" cy="106" r="4.5"/>
-              <circle cx="470" cy="80" r="4.5"/>
-            </g>
-            <!-- emergency line -->
-            <line x1="104" y1="256" x2="498" y2="102" stroke="#c1551f" stroke-width="2.2" stroke-dasharray="7 5"/>
-            <g fill="#c1551f" opacity="0.9">
-              <circle cx="128" cy="247" r="4.2"/><circle cx="186" cy="228" r="4.2"/><circle cx="238" cy="198" r="4.2"/>
-              <circle cx="296" cy="186" r="4.2"/><circle cx="352" cy="158" r="4.2"/><circle cx="416" cy="138" r="4.2"/>
-              <circle cx="470" cy="116" r="4.2"/>
-            </g>
-            <!-- slope marker -->
-            <g stroke="#16233d" stroke-width="1.2" fill="none">
-              <path d="M392 196 L448 196 L448 174"/>
-            </g>
-            <text x="420" y="214" text-anchor="middle" font-size="12.5" fill="#16233d">slope</text>
-            <text x="466" y="190" font-size="13.5" font-weight="500" fill="#16233d">&#946;</text>
-            <!-- legend -->
-            <g>
-              <line x1="92" y1="52" x2="124" y2="52" stroke="#15806b" stroke-width="2.4"/>
-              <text x="132" y="57" font-size="12.5" fill="#474757">ordinary conditions</text>
-              <line x1="92" y1="74" x2="124" y2="74" stroke="#c1551f" stroke-width="2.2" stroke-dasharray="7 5"/>
-              <text x="132" y="79" font-size="12.5" fill="#474757">emergency period</text>
-            </g>
-            <!-- axis labels -->
-            <text x="297" y="300" text-anchor="middle" font-size="13" fill="#474757">City size, log scale</text>
-            <text x="44" y="156" text-anchor="middle" font-size="13" fill="#474757" transform="rotate(-90 44 156)">Activity, log scale</text>
-            <text x="524" y="326" text-anchor="end" font-size="11.5" fill="#777789">Japan &#183; Manila &#183; Phoenix</text>
-          </svg>
+          <div class="figure-scroll"><svg viewBox="0 0 560 360" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Schematic of the temporal and spatial scaling laws, holding in Japan under normal and emergency conditions, in Manila and in Phoenix"><text x="26" y="18" font-size="11" letter-spacing="1.4" font-weight="600" fill="#16233d">TEMPORAL LAW</text><rect x="26" y="28" width="244" height="222" rx="9" fill="#ffffff" stroke="#dfdfe9"/><path d="M66 44 L66 216 L254 216" fill="none" stroke="#b9b9c8" stroke-width="1.3"/><text x="160.0" y="238" text-anchor="middle" font-size="11.5" fill="#777789">ln s, observation window</text><text transform="translate(50 130) rotate(-90)" text-anchor="middle" font-size="11.5" fill="#777789">ln F, fluctuation</text><path d="M78 176 L246 66" stroke="#15806b" stroke-width="2" stroke-linecap="round"/><circle cx="94.8" cy="165.0" r="3.2" fill="#15806b"/><circle cx="128.4" cy="143.0" r="3.2" fill="#15806b"/><circle cx="162.0" cy="121.0" r="3.2" fill="#15806b"/><circle cx="195.6" cy="99.0" r="3.2" fill="#15806b"/><circle cx="229.2" cy="77.0" r="3.2" fill="#15806b"/><path d="M78 184 L246 80" stroke="#c1551f" stroke-width="2" stroke-linecap="round"/><circle cx="94.8" cy="173.6" r="3.2" fill="#c1551f"/><circle cx="128.4" cy="152.8" r="3.2" fill="#c1551f"/><circle cx="162.0" cy="132.0" r="3.2" fill="#c1551f"/><circle cx="195.6" cy="111.2" r="3.2" fill="#c1551f"/><circle cx="229.2" cy="90.4" r="3.2" fill="#c1551f"/><path d="M78 198 L246 94" stroke="#c1551f" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/><path d="M78 208 L246 106" stroke="#c1551f" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/><text x="148" y="270" text-anchor="middle" font-size="12.5" fill="#474757">Swings grow with the time window</text><text x="290" y="18" font-size="11" letter-spacing="1.4" font-weight="600" fill="#16233d">SPATIAL LAW</text><rect x="290" y="28" width="244" height="222" rx="9" fill="#ffffff" stroke="#dfdfe9"/><path d="M330 44 L330 216 L518 216" fill="none" stroke="#b9b9c8" stroke-width="1.3"/><text x="424.0" y="238" text-anchor="middle" font-size="11.5" fill="#777789">ln r, distance from center</text><text transform="translate(314 130) rotate(-90)" text-anchor="middle" font-size="11.5" fill="#777789">ln F, fluctuation</text><path d="M342 64 L510 170" stroke="#15806b" stroke-width="2" stroke-linecap="round"/><circle cx="358.8" cy="74.6" r="3.2" fill="#15806b"/><circle cx="392.4" cy="95.8" r="3.2" fill="#15806b"/><circle cx="426.0" cy="117.0" r="3.2" fill="#15806b"/><circle cx="459.6" cy="138.2" r="3.2" fill="#15806b"/><circle cx="493.2" cy="159.4" r="3.2" fill="#15806b"/><path d="M342 76 L510 174" stroke="#c1551f" stroke-width="2" stroke-linecap="round"/><circle cx="358.8" cy="85.8" r="3.2" fill="#c1551f"/><circle cx="392.4" cy="105.4" r="3.2" fill="#c1551f"/><circle cx="426.0" cy="125.0" r="3.2" fill="#c1551f"/><circle cx="459.6" cy="144.6" r="3.2" fill="#c1551f"/><circle cx="493.2" cy="164.2" r="3.2" fill="#c1551f"/><path d="M342 92 L510 192" stroke="#c1551f" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/><path d="M342 104 L510 204" stroke="#c1551f" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/><text x="412" y="270" text-anchor="middle" font-size="12.5" fill="#474757">Swings fade with distance</text><text x="26" y="306" font-size="11" letter-spacing="1.4" font-weight="600" fill="#777789">BOTH LAWS HOLD IN EVERY CASE</text><rect x="26" y="316" width="128" height="34" rx="8" fill="#f4f5f8"/><path d="M38 333 L60 333" stroke="#15806b" stroke-width="2.4" stroke-linecap="round"/><text x="68" y="337.5" font-size="12" fill="#16233d">Japan, normal</text><rect x="160" y="316" width="152" height="34" rx="8" fill="#f4f5f8"/><path d="M172 333 L194 333" stroke="#c1551f" stroke-width="2.4" stroke-linecap="round"/><text x="202" y="337.5" font-size="12" fill="#16233d">Japan, emergency</text><rect x="318" y="316" width="106" height="34" rx="8" fill="#f4f5f8"/><path d="M330 333 L352 333" stroke="#c1551f" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"/><text x="360" y="337.5" font-size="12" fill="#16233d">Manila</text><rect x="430" y="316" width="104" height="34" rx="8" fill="#f4f5f8"/><path d="M442 333 L464 333" stroke="#c1551f" stroke-width="2.4" stroke-dasharray="2 4" stroke-linecap="round"/><text x="472" y="337.5" font-size="12" fill="#16233d">Phoenix</text></svg>
           </div>
           <div class="figure-hint">Scroll sideways to see the whole figure.</div>
           <div class="figure-caption">
-            <strong>The level falls, the slope holds.</strong> Activity falls during the emergency while the slope that
-            relates activity to city size stays the same. Schematic, drawn to show the quantity being tested
-            rather than estimated values.
+            <strong>Two laws, four cases.</strong> Fluctuations grow with the observation window and fade with distance from the center, in normal conditions and in all three emergencies. Schematic of the result, not estimated values.
           </div>
         </div>
       </div>
@@ -730,96 +592,29 @@
       <div class="chapter-body">
         <div class="chapter-text">
           <p>
-            Technology is one of the strongest forces reshaping travel, so the question is who adopts it
-            and where. Pickup trucks matter in the rural Midwest and are usually missing from adoption
-            studies, so the stated preference survey I designed includes pickup specific attributes.
-            Respondents choose among six vehicles: a small car, a large car or a pickup, each gasoline or electric.
+            Technology is one of the strongest forces reshaping travel, so I study who is likely to adopt it and where. I designed a stated preference survey, fielded in seven Midwest states, that includes pickup truck specific attributes. Respondents choose among six vehicles: a small car, a large car or a pickup truck, each gasoline or battery electric.
           </p>
           <p>
-            A survey does not look like the population, or like the fleet people already own. I introduce
-            a two stage multilevel regression with poststratification, among the first two population
-            extensions of the method in any field. It corrects the survey for demographics using the census
-            and for current vehicles using registration records, then forecasts choice shares for 111
-            public use microdata areas across seven states.
+            A survey sample matches neither the population nor the vehicles people already own. This work introduces multilevel regression with poststratification to transportation forecasting, with a two stage extension that corrects for both. Stage 1 estimates the current vehicle of each demographic cell and reconciles it with vehicle registration data through iterative proportional fitting. Stage 2 fits the stated choice model in Stan and produces a fleet forecast for each of 111 PUMAs.
           </p>
           <p>
-            Battery electric pickups end up with the lowest and least variable market share, and charging
-            time is the strongest preference factor. Large gains in charging time and incentives would be
-            needed before electric pickups reach meaningful adoption.
+            Battery electric pickups have the lowest and least variable market share, and charging time is the strongest preference factor. Substantial gains in charging time and incentives would be needed before adoption becomes significant.
           </p>
           <div class="chapter-meta">
             <span class="meta-pill">Seven Midwest states</span>
             <span class="meta-pill">Two stage MrP with poststratification</span>
-            <span class="meta-pill">Bayesian choice model in Stan</span>
+            <span class="meta-pill">Bayesian choice models in Stan</span>
             <span class="meta-pill">Journal of Choice Modelling, 2026</span>
-            <a href="https://www.sciencedirect.com/science/article/abs/pii/S1755534526000035" target="_blank" rel="noopener" class="meta-pill link"><svg><use href="#i-ext"/></svg> Journal</a>
+            <a href="https://doi.org/10.1016/j.jocm.2026.100597" target="_blank" rel="noopener" class="meta-pill link"><svg><use href="#i-ext"/></svg> Journal</a>
             <a href="https://github.com/oarmantalab/ev-adoption-midwest-two-stage-mrp" target="_blank" rel="noopener" class="meta-pill link"><svg><use href="#i-github"/></svg> Code</a>
           </div>
         </div>
         <div class="figure">
-          <div class="figure-scroll"><svg viewBox="0 0 560 350" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Two stage multilevel regression with poststratification. A survey population and a real population are combined, then poststratified to produce vehicle choice shares for every PUMA.">
-            <text x="26" y="18" font-size="10.5" letter-spacing="1.4" font-weight="600" fill="#777789">SURVEY POPULATION</text>
-            <text x="294" y="18" font-size="10.5" letter-spacing="1.4" font-weight="600" fill="#777789">REAL POPULATION</text>
-
-            <!-- survey -->
-            <rect x="26" y="28" width="240" height="72" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <text x="42" y="52" font-size="14.5" font-weight="500" fill="#16233d">Stated preference survey</text>
-            <text x="42" y="72" font-size="12" fill="#777789">Seven Midwest states, with pickup</text>
-            <text x="42" y="88" font-size="12" fill="#777789">truck attributes in the choice task</text>
-            <path d="M146 100 L146 112" stroke="#b9b9c8" stroke-width="1.5"/><path d="M146 118 l-5 -9 h10 z" fill="#b9b9c8"/>
-
-            <!-- stage 1 -->
-            <rect x="294" y="28" width="240" height="72" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <circle cx="320" cy="50" r="12" fill="#e4f3ef"/><text x="320" y="55" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15806b">1</text>
-            <text x="340" y="55" font-size="14.5" font-weight="500" fill="#16233d">Current vehicle model</text>
-            <text x="310" y="76" font-size="12" fill="#777789">Demographics predict today's vehicle,</text>
-            <text x="310" y="92" font-size="12" fill="#777789">poststratified to census cells</text>
-            <path d="M414 100 L414 112" stroke="#b9b9c8" stroke-width="1.5"/><path d="M414 118 l-5 -9 h10 z" fill="#b9b9c8"/>
-
-            <!-- stage 2 -->
-            <rect x="294" y="120" width="240" height="72" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <circle cx="320" cy="142" r="12" fill="#e4f3ef"/><text x="320" y="147" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15806b">2</text>
-            <text x="340" y="147" font-size="14.5" font-weight="500" fill="#16233d">Reconcile with the fleet</text>
-            <text x="310" y="168" font-size="12" fill="#777789">Iterative proportional fitting to</text>
-            <text x="310" y="184" font-size="12" fill="#777789">registered vehicle counts</text>
-
-            <!-- link -->
-            <path d="M294 156 L278 156" stroke="#b9b9c8" stroke-width="1.5"/><path d="M272 156 l9 -5 v10 z" fill="#b9b9c8"/>
-
-            <!-- stage 3 -->
-            <rect x="26" y="120" width="240" height="72" rx="9" fill="#ffffff" stroke="#2a6fb0" stroke-width="1.6"/>
-            <circle cx="52" cy="142" r="12" fill="#2a6fb0"/><text x="52" y="147" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">3</text>
-            <text x="72" y="147" font-size="14.5" font-weight="500" fill="#16233d">Stated choice model</text>
-            <text x="42" y="168" font-size="12" fill="#777789">Bayesian choice model in Stan, with</text>
-            <text x="42" y="184" font-size="12" fill="#777789">current vehicle as a varying intercept</text>
-            <path d="M146 192 L146 206" stroke="#b9b9c8" stroke-width="1.5"/><path d="M146 212 l-5 -9 h10 z" fill="#b9b9c8"/>
-
-            <!-- stage 4 -->
-            <rect x="26" y="214" width="508" height="122" rx="9" fill="#ffffff" stroke="#dfdfe9"/>
-            <circle cx="52" cy="238" r="12" fill="#e4f3ef"/><text x="52" y="243" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15806b">4</text>
-            <text x="72" y="243" font-size="14.5" font-weight="500" fill="#16233d">Poststratify to every PUMA</text>
-            <text x="42" y="268" font-size="12" fill="#777789">Choice shares for six vehicles</text>
-            <text x="42" y="284" font-size="12" fill="#777789">in each of 111 areas across</text>
-            <text x="42" y="300" font-size="12" fill="#777789">the seven states</text>
-
-            <text x="332" y="238" text-anchor="middle" font-size="11" fill="#777789">Small car</text>
-            <text x="408" y="238" text-anchor="middle" font-size="11" fill="#777789">Large car</text>
-            <text x="484" y="238" text-anchor="middle" font-size="11" fill="#777789">Pickup</text>
-            <g font-size="11" text-anchor="middle">
-              <rect x="296" y="246" width="72" height="34" rx="6" fill="#eaf2fa" stroke="#2a6fb0"/><text x="332" y="267" fill="#2a6fb0">Gasoline</text>
-              <rect x="372" y="246" width="72" height="34" rx="6" fill="#eaf2fa" stroke="#2a6fb0"/><text x="408" y="267" fill="#2a6fb0">Gasoline</text>
-              <rect x="448" y="246" width="72" height="34" rx="6" fill="#eaf2fa" stroke="#2a6fb0"/><text x="484" y="267" fill="#2a6fb0">Gasoline</text>
-              <rect x="296" y="286" width="72" height="34" rx="6" fill="#e4f3ef" stroke="#15806b"/><text x="332" y="307" fill="#15806b">Electric</text>
-              <rect x="372" y="286" width="72" height="34" rx="6" fill="#e4f3ef" stroke="#15806b"/><text x="408" y="307" fill="#15806b">Electric</text>
-              <rect x="448" y="286" width="72" height="34" rx="6" fill="#e4f3ef" stroke="#15806b"/><text x="484" y="307" fill="#15806b">Electric</text>
-            </g>
-          </svg>
+          <div class="figure-scroll"><svg viewBox="0 0 560 396" font-family="DM Sans, system-ui, sans-serif" role="img" aria-label="Two stage multilevel regression with poststratification flowchart"><rect x="20" y="30" width="150" height="40" rx="8" fill="#ffffff" stroke="#c9c9d6"/><text x="95.0" y="54.5" text-anchor="middle" font-size="12" fill="#474757">Survey data</text><path d="M170 50 L194 50" stroke="#9a9aab" stroke-width="1.6"/><path d="M200 50 l-9 -5 v10 z" fill="#9a9aab"/><rect x="200" y="18" width="160" height="68" rx="9" fill="#eaf2fa" stroke="#2a6fb0" stroke-width="1.5"/><text x="280.0" y="38" text-anchor="middle" font-size="10.5" letter-spacing="1.3" font-weight="600" fill="#2a6fb0">STAGE 1</text><text x="280.0" y="57" text-anchor="middle" font-size="14" font-weight="500" fill="#16233d">Current vehicle MRP</text><path d="M280 86 L280 144" stroke="#9a9aab" stroke-width="1.6"/><path d="M280 150 l-5 -9 h10 z" fill="#9a9aab"/><text x="292" y="114" font-size="11.3" fill="#777789">per cell vehicle</text><text x="292" y="129" font-size="11.3" fill="#777789">type probabilities</text><rect x="200" y="150" width="160" height="68" rx="9" fill="#eaf2fa" stroke="#2a6fb0" stroke-width="1.5"/><text x="280.0" y="170" text-anchor="middle" font-size="10.5" letter-spacing="1.3" font-weight="600" fill="#2a6fb0">STAGE 1B</text><text x="280.0" y="189" text-anchor="middle" font-size="14" font-weight="500" fill="#16233d">IPF</text><text x="280.0" y="206" text-anchor="middle" font-size="11" fill="#777789">iterative proportional fitting</text><rect x="20" y="142" width="150" height="84" rx="8" fill="#ffffff" stroke="#c9c9d6"/><text x="95.0" y="164.5" text-anchor="middle" font-size="12" fill="#474757">Socio economic</text><text x="95.0" y="180.5" text-anchor="middle" font-size="12" fill="#474757">poststratification</text><text x="95.0" y="196.5" text-anchor="middle" font-size="12" fill="#474757">table</text><text x="95.0" y="212.5" text-anchor="middle" font-size="12" fill="#474757">(2016 to 2020 ACS)</text><path d="M170 184 L194 184" stroke="#9a9aab" stroke-width="1.6"/><path d="M200 184 l-9 -5 v10 z" fill="#9a9aab"/><rect x="390" y="158" width="150" height="52" rx="8" fill="#ffffff" stroke="#c9c9d6"/><text x="465.0" y="180.5" text-anchor="middle" font-size="12" fill="#474757">Experian vehicle</text><text x="465.0" y="196.5" text-anchor="middle" font-size="12" fill="#474757">registration data</text><path d="M390 184 L366 184" stroke="#9a9aab" stroke-width="1.6"/><path d="M360 184 l9 -5 v10 z" fill="#9a9aab"/><path d="M280 218 L280 284" stroke="#9a9aab" stroke-width="1.6"/><path d="M280 290 l-5 -9 h10 z" fill="#9a9aab"/><text x="292" y="244" font-size="11.3" fill="#777789">joint demographic and vehicle</text><text x="292" y="259" font-size="11.3" fill="#777789">poststratification table</text><rect x="20" y="304" width="150" height="40" rx="8" fill="#ffffff" stroke="#c9c9d6"/><text x="95.0" y="328.5" text-anchor="middle" font-size="12" fill="#474757">Survey data</text><path d="M170 324 L194 324" stroke="#9a9aab" stroke-width="1.6"/><path d="M200 324 l-9 -5 v10 z" fill="#9a9aab"/><rect x="200" y="290" width="160" height="68" rx="9" fill="#eaf2fa" stroke="#2a6fb0" stroke-width="1.5"/><text x="280.0" y="310" text-anchor="middle" font-size="10.5" letter-spacing="1.3" font-weight="600" fill="#2a6fb0">STAGE 2</text><text x="280.0" y="329" text-anchor="middle" font-size="14" font-weight="500" fill="#16233d">SCE vehicle MRP</text><path d="M360 324 L384 324" stroke="#9a9aab" stroke-width="1.6"/><path d="M390 324 l-9 -5 v10 z" fill="#9a9aab"/><rect x="390" y="290" width="150" height="68" rx="9" fill="#e4f3ef" stroke="#15806b" stroke-width="1.5"/><text x="465" y="318" text-anchor="middle" font-size="14" font-weight="500" fill="#16233d">PUMA level</text><text x="465" y="335" text-anchor="middle" font-size="14" font-weight="500" fill="#16233d">fleet forecast</text><text x="280" y="384" text-anchor="middle" font-size="11.3" fill="#777789">SCE: stated choice experiment · IPF: iterative proportional fitting</text></svg>
           </div>
           <div class="figure-hint">Scroll sideways to see the whole figure.</div>
           <div class="figure-caption">
-            <strong>Two stage MrP.</strong> The survey population and the real population are reconciled, so the
-            stated choice model is poststratified to the actual demographics and vehicle fleet of every PUMA.
-            Schematic of the pipeline.
+            <strong>Two stage MrP, as in the paper.</strong> Survey data enter both stages. Stage 1 results are reconciled with the census poststratification table and vehicle registration data, and Stage 2 produces the PUMA level fleet forecast.
           </div>
         </div>
       </div>
